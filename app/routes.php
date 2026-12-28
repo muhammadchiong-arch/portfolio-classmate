@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/** Loads a file from app/pages only when its page is opened. */
+$page = static fn (string $file, string $function): Closure => static function (array $params) use ($file, $function): void {
+    require_once APP_ROOT . "/app/pages/$file.php";
+    $function($params);
+};
+
 /** Public routes. docs/routes.md lists the ones still to come. */
 return [
     'home' => [
@@ -8,6 +14,14 @@ return [
         'methods' => ['GET'],
         'handler' => static fn () => show_page('home', ['title' => config('APP_NAME'), 'noindex' => true]),
     ],
+    'register' => ['path' => '/register', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_register')],
+    'username-check' => ['path' => '/username-check', 'methods' => ['POST'], 'handler' => $page('auth', 'page_username_check')],
+    'login' => ['path' => '/login', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_login')],
+    'logout' => ['path' => '/logout', 'methods' => ['POST'], 'handler' => $page('auth', 'page_logout')],
+    'forgot-password' => ['path' => '/forgot-password', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_forgot_password')],
+    'reset-password' => ['path' => '/reset-password', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_reset_password')],
+    'terms' => ['path' => '/terms', 'methods' => ['GET'], 'handler' => static fn () => show_page('terms', ['title' => 'Terms'])],
+    'privacy' => ['path' => '/privacy', 'methods' => ['GET'], 'handler' => static fn () => show_page('privacy', ['title' => 'Privacy'])],
     'system-check' => [
         'path' => '/system-check',
         'methods' => ['GET'],

@@ -1,5 +1,5 @@
 <?php
-/** name, label, id, type, value, hint, error, optional, autocomplete, disabled, loading, attrs */
+/** name, label, id, type, value, hint, error, optional, autocomplete, disabled, loading, attrs. status adds a line that scripts can update. */
 $id = $props['id'] ?? $props['name'];
 $loading = !empty($props['loading']);
 $control = '<input' . attrs([
@@ -17,4 +17,5 @@ $control = '<input' . attrs([
 ] + ($props['attrs'] ?? [])) . '>';
 
 echo component('field', ['id' => $id, 'control_html' => '<div class="control-wrap">' . $control
-    . ($loading ? icon('circle-notch', 'control-wrap__icon spinner') : '') . '</div>'] + $props);
+    . ($loading ? icon('circle-notch', 'control-wrap__icon spinner') : '') . '</div>'
+    . (isset($props['status']) ? '<p class="field__status small" id="' . e("$id-status") . '" role="status">' . e($props['status']) . '</p>' : '')] + $props);

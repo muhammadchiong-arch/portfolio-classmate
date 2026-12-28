@@ -83,12 +83,17 @@ function show_error_page(int $status, ?string $reference = null, ?Throwable $det
 {
     $text = [
         404 => ['Page not found', 'This page does not exist, or it is not public. Check the address for typing mistakes.'],
+        403 => ['This form expired', 'Forms stop working after a while to keep your account safe. Go back, reload the page, and try again.'],
         405 => ['That did not work', 'This address does not accept that kind of request. Go back and try again.'],
+        429 => ['Too many attempts', 'Wait a few minutes and try again.'],
         500 => ['Something went wrong', 'The problem is on our side and has been recorded. Try again in a few minutes.'],
     ];
     [$title, $message] = $text[$status] ?? $text[500];
 
+    // The error page must work even if the session or database is what failed.
     show_page('error', [
+        'viewer' => null,
+        'flashes' => [],
         'title' => $title,
         'message' => $message,
         'reference' => $reference,

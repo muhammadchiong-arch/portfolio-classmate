@@ -1,10 +1,11 @@
 # Real passwords and keys
 /config.local.php
 
-# Uploaded files, logs and saved emails: keep the folders, ignore the contents
+# Uploaded files, logs, saved emails and login sessions: keep the folders, ignore the contents
 /storage/uploads/*
 /storage/logs/*
 /storage/mail/*
+/storage/sessions/*
 !/storage/*/.gitkeep
 
 .DS_Store

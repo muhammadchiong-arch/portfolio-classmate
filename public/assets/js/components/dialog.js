@@ -3,6 +3,8 @@
 document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-dialog-open]');
     if (opener) {
+        // The opener can be a link to a plain page, which is used when JavaScript is off.
+        event.preventDefault();
         document.getElementById(opener.dataset.dialogOpen)?.showModal();
         return;
     }

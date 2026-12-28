@@ -23,6 +23,9 @@ function render(string $name, array $data = []): string
 /** Prints a full page: the template placed inside a layout. */
 function show_page(string $name, array $data = [], int $status = 200, string $layout = 'plain'): void
 {
+    // Read the account and messages first: they may set cookies, which must go out before the page.
+    $data['viewer'] = array_key_exists('viewer', $data) ? $data['viewer'] : current_user();
+    $data['flashes'] ??= take_flashes();
     $content = render("pages/$name", $data);
     $html = render("layouts/$layout", ['content' => $content] + $data);
     http_response_code($status);

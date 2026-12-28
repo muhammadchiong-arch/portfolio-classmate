@@ -6,7 +6,7 @@ How the app is put together, and why.
 
 1. The browser asks for a page. Only `public/` can be reached.
 2. `public/index.php` (public pages) or a file in `public/dashboard/` (private pages) loads `app/bootstrap.php`.
-3. Bootstrap reads the config, sets error handling and security headers, starts the session, and opens the database.
+3. Bootstrap reads the config, sets error handling and security headers, and opens the database and session when a page needs them.
 4. The page checks login, CSRF, and input, then calls a **repository** for data.
 5. A **view** turns the data into HTML, escaping every value with `e()`.
 
@@ -47,17 +47,21 @@ If a host ignores `.htaccess` (Nginx does), these files give no protection. The 
 | `BASE_URL` | Every link is built from it. Reset emails use it too, never the address the browser claims. |
 | `PRETTY_URLS` | Clean or fallback addresses |
 | `APP_KEY` | Random secret for scrambling rate limit keys |
-| `DB_*`, `SMTP_*` | Connections |
-
-The SMTP settings are added with email in Phase 4.
+| `DB_*` | Database connection |
+| `MAIL_MODE` | `file` saves emails in `storage/mail/` for testing. `smtp` sends them, and is required in production |
+| `MAIL_FROM`, `SMTP_*` | Sender address and mail server login |
 
 **Strict database mode.** XAMPP's database quietly cuts text that is too long. The app switches on strict mode for its own connection, so this becomes an error instead.
 
 ## 4. Accounts and sessions
 
+Session files live in `storage/sessions/`, so another app on the same server cannot remove them early. `php tests/accounts.php` checks this section.
+
 - **Passwords.** PHP's default method, bcrypt, silently ignores everything after 72 bytes. To support long passphrases, the password is first run through SHA-384, then `password_hash()`. Both steps live in one helper pair so they cannot drift apart.
 - **Ending every session.** PHP cannot list a user's sessions. Instead `users.session_version` is copied into the session at login and compared on each request. Raising the number logs out every other device.
 - **Timeouts.** 30 minutes idle, 12 hours total. Remember me uses a separate 30-day cookie that starts a new session. It is replaced at each use, and one reused with a wrong validator cancels all of that user's tokens.
+- **Lockouts.** Attempts by email and by username are counted apart. A shared counter would let someone confirm which private email belongs to a public username.
+- **Reset emails** are sent after the browser has its answer, so the waiting time does not reveal whether the account exists.
 - **Cookies.** Limited to the app's own path, so other XAMPP projects do not share them.
 - **Visitors** get a session cookie only on pages with a form, because CSRF needs one. The Privacy page says so.
 - **Registration** must refuse a duplicate email, so it reveals that the address is in use. Login and reset do not. Rate limits slow anyone trying to exploit this.
@@ -66,6 +70,7 @@ The SMTP settings are added with email in Phase 4.
 |---|---|
 | Login, per account and per IP | 5 and 20 per 15 minutes |
 | Reset request, per email and per IP | 3 and 10 per hour |
+| Current password in Settings, per account | 5 per 15 minutes |
 | Register, per IP | 10 per hour |
 | Username check, per IP | 60 per 10 minutes |
 | Contact, per sender IP and per recipient | 5 and 30 per hour |

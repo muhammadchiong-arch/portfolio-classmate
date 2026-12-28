@@ -38,7 +38,7 @@ function run_system_checks(): array
         ini_get('upload_max_filesize') . ' per file, ' . ini_get('post_max_size') . ' per form',
         'In php.ini, set upload_max_filesize to at least 5M and post_max_size to at least 6M, then restart Apache.');
 
-    foreach (['uploads', 'logs', 'mail'] as $folder) {
+    foreach (['uploads', 'logs', 'mail', 'sessions'] as $folder) {
         $add("Folder: storage/$folder", is_writable(APP_ROOT . "/storage/$folder"), 'Can be written to',
             'PHP cannot save files here. Check that the folder exists and its permissions.');
     }

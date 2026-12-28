@@ -25,3 +25,7 @@
 .has-error .control { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
 .control:disabled { border-color: var(--border); background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; opacity: 1; }
 .control[aria-busy] { padding-right: var(--space-48); }
+.field__status { color: var(--text-2); }
+.field__status:empty { display: none; }
+.field__status.is-good { color: var(--success); }
+.field__status.is-bad { color: var(--error); }

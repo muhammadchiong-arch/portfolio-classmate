@@ -1,5 +1,5 @@
 <?php
-/** id, title, body_html, actions_html. Open it with a button that has data-dialog-open="id". */
+/** id, title, body_html, actions_html. Open it with a button or link that has data-dialog-open="id". */
 $id = $props['id'];
 ?>
 <dialog class="dialog" id="<?= e($id) ?>" aria-labelledby="<?= e($id) ?>-title">

@@ -130,7 +130,7 @@ check(count($icons) . ' icon names match the icon file', $icons === $symbols[1])
 
 $guide = $views['app/views/pages/style-guide.php'];
 $parts = array_diff(array_map(static fn (string $p): string => basename($p, '.php'), glob(APP_ROOT . '/app/views/components/*.php')), ['field']);
-$absent = array_filter($parts, static fn (string $part): bool => !str_contains($guide, "component('$part'"));
+$absent = array_filter($parts, static fn (string $part): bool => !str_contains($guide . $views['app/views/layouts/plain.php'], "component('$part'"));
 check('the style guide shows all ' . count($parts) . ' components', $absent === [], implode(', ', $absent));
 
 echo "\n$passed passed, $failed failed\n";

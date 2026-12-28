@@ -1,12 +1,18 @@
 <div class="stack">
     <h1><?= e(config('APP_NAME')) ?></h1>
-    <p>This site is being built. Please check back later.</p>
-<?php if (is_local()): ?>
+    <p>Create, customize, and manage your own professional portfolio through one simple platform.</p>
     <div class="cluster">
-        <?= component('button', ['label' => 'Run system check', 'variant' => 'primary', 'href' => url('system-check')]) ?>
+<?php if ($viewer): ?>
+        <?= component('button', ['label' => 'Open dashboard', 'variant' => 'primary', 'href' => dashboard_url()]) ?>
 
-        <?= component('button', ['label' => 'Open style guide', 'href' => url('style-guide')]) ?>
+<?php else: ?>
+        <?= component('button', ['label' => 'Get Started', 'variant' => 'primary', 'href' => url('register')]) ?>
 
+        <?= component('button', ['label' => 'Log in', 'href' => url('login')]) ?>
+
+<?php endif ?>
     </div>
+<?php if (is_local()): ?>
+    <p class="small muted">Local tools: <a href="<?= e(url('system-check')) ?>">system check</a>, <a href="<?= e(url('style-guide')) ?>">style guide</a></p>
 <?php endif ?>
 </div>

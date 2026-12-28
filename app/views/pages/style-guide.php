@@ -391,4 +391,3 @@ foreach ($colors as $color): ?>
         </div>
     </section>
 </div>
-<?= component('toast') ?>

@@ -35,4 +35,14 @@ return [
     'DB_NAME' => 'portfolio_platform',
     'DB_USER' => 'root',
     'DB_PASS' => '',
+
+    // 'file' saves emails in storage/mail so you can test without a mail server.
+    // 'smtp' really sends them. A live site must use 'smtp'.
+    'MAIL_MODE' => 'file',
+    'MAIL_FROM' => 'no-reply@example.com',
+    'SMTP_HOST' => '',
+    'SMTP_PORT' => 587,
+    'SMTP_SECURE' => 'tls', // 'tls' for port 587, 'ssl' for port 465
+    'SMTP_USER' => '',
+    'SMTP_PASS' => '',
 ];

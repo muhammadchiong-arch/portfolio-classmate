@@ -20,9 +20,19 @@ require __DIR__ . '/lib/color.php';
 require __DIR__ . '/lib/errors.php';
 require __DIR__ . '/lib/router.php';
 require __DIR__ . '/lib/db.php';
+require __DIR__ . '/lib/session.php';
+require __DIR__ . '/lib/csrf.php';
+require __DIR__ . '/lib/password.php';
+require __DIR__ . '/lib/rate_limit.php';
+require __DIR__ . '/lib/validate.php';
+require __DIR__ . '/lib/mail.php';
+require __DIR__ . '/lib/forms.php';
+require __DIR__ . '/repositories/accounts.php';
+require __DIR__ . '/repositories/security.php';
 
 register_error_handling();
 
 if (PHP_SAPI !== 'cli') {
     send_security_headers();
+    use_configured_address();
 }
