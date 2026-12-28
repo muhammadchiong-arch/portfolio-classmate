@@ -75,6 +75,46 @@ $deleteForm = $start('delete')
     </form>
 </section>
 
+<section class="panel" id="discovery">
+    <div class="panel__head">
+        <h2>Who can find your portfolio</h2>
+        <p class="muted">Publishing makes your address work for anyone who has it. This switch is separate: it decides whether search engines may list your portfolio.<?= $isPublished ? '' : ' Your portfolio is private now, so the switch has no effect until you publish.' ?></p>
+    </div>
+    <?= $start('discovery') ?>
+
+        <?= component('switch', ['name' => 'is_discoverable', 'id' => 'discovery-on', 'label' => 'Let search engines list my portfolio', 'checked' => $values['is_discoverable'],
+            'hint' => 'When off, your pages ask search engines to leave them out. It is a request, not a lock. Search engines can take days or weeks to notice a change.']) ?>
+
+        <?= component('button', ['label' => 'Save who can find it', 'variant' => 'primary', 'type' => 'submit']) ?>
+
+    </form>
+</section>
+
+<section class="panel" id="search">
+    <div class="panel__head">
+        <h2>Search result</h2>
+        <p class="muted">The title and text people see in search results and when someone shares your link. Leave them empty to use your name, professional title, and short intro.</p>
+    </div>
+    <?= $start('search') . $summary('search', ['seo_title' => 'Title', 'seo_description' => 'Description'], 'search-') ?>
+
+        <?= component('text-field', ['name' => 'seo_title', 'id' => 'search-seo_title', 'label' => 'Title', 'value' => $values['seo_title'], 'optional' => true, 'hint' => 'Up to 70 characters.', 'error' => $error('search', 'seo_title')]) ?>
+
+        <?= component('textarea', ['name' => 'seo_description', 'id' => 'search-seo_description', 'label' => 'Description', 'value' => $values['seo_description'], 'optional' => true, 'max' => 160, 'rows' => 3, 'error' => $error('search', 'seo_description')]) ?>
+
+        <?= component('button', ['label' => 'Save search result', 'variant' => 'primary', 'type' => 'submit']) ?>
+
+    </form>
+</section>
+
+<section class="panel" id="export">
+    <div class="panel__head">
+        <h2>Your data</h2>
+        <p class="muted">Download everything you entered, the messages you received, and your recent activity as one JSON file. Photos and your resume are listed in it but not included. Keep the file private: it holds your hidden contact details and other people's messages.</p>
+    </div>
+    <?= post_form(dashboard_url('settings'), ['action' => 'export'], component('button', ['label' => 'Download my data', 'icon' => 'download-simple', 'type' => 'submit'])) ?>
+
+</section>
+
 <section class="panel" id="delete">
     <div class="panel__head">
         <h2>Delete account</h2>

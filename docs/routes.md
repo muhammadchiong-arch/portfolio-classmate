@@ -19,7 +19,7 @@ GET only shows things. Every change is a POST with a CSRF token. After a success
 | R10 | GET | `/portfolio/{username}` | `index.php?r=portfolio&u={username}` | Portfolio | No |
 | R11 | GET | `/portfolio/{username}/projects` | `index.php?r=projects&u={username}` | All projects | No |
 | R12 | GET | `/portfolio/{username}/project/{slug}` | `index.php?r=project&u={username}&p={slug}` | Case study | No |
-| R13 | POST | `/portfolio/{username}/contact` | `index.php?r=contact&u={username}` | Send a message | No |
+| R13 | GET, POST | `/portfolio/{username}/contact` | `index.php?r=contact&u={username}` | Send a message. GET goes back to the form. | No |
 | R14 | GET | `/terms` | `index.php?r=terms` | Terms | No |
 | R15 | GET | `/privacy` | `index.php?r=privacy` | Privacy | No |
 | R16 | GET | `/sitemap.xml` | `index.php?r=sitemap` | Discoverable pages only | No |

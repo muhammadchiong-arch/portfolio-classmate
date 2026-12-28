@@ -31,13 +31,19 @@ Tell me if any of these is wrong.
 | Background style | Three choices: plain, soft tint, fine lines |
 | Current password | Needed for email, password, and account deletion. Not for name or username. |
 | Dashboard | Follows the platform's light or dark setting, not the owner's portfolio theme |
-| Overview page | Shows only what works. The public link with its copy button and the unread count arrive in Phase 7, and Customize design in Phase 8. |
+| Overview page | Shows only what works. Customize design arrives in Phase 8. |
 | Skills and other content | Shown by default, unlike contact details, because people add them to be seen. Each has its own switch. |
 | Experience dates | Month and year, both optional. One without the other is refused, because the page could not show it well. |
 | List size | At most 100 entries per list, so a script cannot fill the database |
 | Image format | Every upload becomes WebP in two sizes. All current browsers show it, and files are much smaller. |
 | Extra project links | Saved together with the project, not one by one. Up to 10. |
 | Discovery | Turning it on has no effect until the portfolio is published, and the page says so |
+| Preview | Drafts appear in it, marked as drafts. Hidden details stay hidden, because the preview shows what visitors will get. The contact form is off. |
+| Project order | Featured projects come first on the portfolio page. The page with all projects uses the owner's own order. |
+| Suspected spam | Refused with a clear message instead of a fake "sent", so a real person who is caught can fix it |
+| Reading a message | Opening it changes nothing by itself, because state never changes on GET. A small script then marks it as read. Without JavaScript there is a button. |
+| Reply | Opens the owner's own email app. The site does not send replies. |
+| Contact emails | Go to the login address, which visitors never see |
 
 ## Limits to know about
 

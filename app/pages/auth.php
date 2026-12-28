@@ -52,7 +52,7 @@ function page_register(): void
         $status = $status === 200 ? 422 : $status;
     }
 
-    show_page('register', ['title' => 'Create an account', 'values' => $values, 'errors' => $errors, 'scripts' => ['form', 'username-check']], $status);
+    show_page('register', ['title' => 'Create an account', 'description' => 'Create a free account and build your own portfolio with ' . config('APP_NAME') . '.', 'canonical' => url('register'), 'values' => $values, 'errors' => $errors, 'scripts' => ['form', 'username-check']], $status);
 }
 
 function taken_errors(string $username, string $email, int $exceptUserId = 0): array
@@ -124,7 +124,7 @@ function page_login(): void
         }
     }
 
-    show_page('login', ['title' => 'Log in', 'login' => $login, 'remember' => $remember, 'next' => $next,
+    show_page('login', ['title' => 'Log in', 'description' => 'Log in to edit your portfolio on ' . config('APP_NAME') . '.', 'canonical' => url('login'), 'login' => $login, 'remember' => $remember, 'next' => $next,
         'problem' => $problem, 'expired' => $expired, 'scripts' => ['form']], $status);
 }
 

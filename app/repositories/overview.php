@@ -4,11 +4,12 @@ declare(strict_types=1);
 /** Numbers for the owner's overview page. */
 function own_counts(int $userId): array
 {
-    return array_map('intval', run_query('SELECT
+    return array_map('intval', run_query("SELECT
         (SELECT COUNT(*) FROM projects WHERE user_id = ?) AS projects,
         (SELECT COUNT(*) FROM projects WHERE user_id = ? AND is_published = 1) AS published,
         (SELECT COUNT(*) FROM skills WHERE user_id = ?) AS skills,
-        (SELECT COUNT(*) FROM experiences WHERE user_id = ?) AS experience', array_fill(0, 4, $userId))->fetch());
+        (SELECT COUNT(*) FROM experiences WHERE user_id = ?) AS experience,
+        (SELECT COUNT(*) FROM contact_messages WHERE user_id = ? AND status = 'unread') AS unread", array_fill(0, 5, $userId))->fetch());
 }
 
 /** The newest actions. Doing the same thing several times shows once, with the latest time. */
@@ -35,4 +36,18 @@ function set_portfolio_published(int $userId, bool $on): void
         db()->rollBack();
         throw $error;
     }
+}
+
+function set_discoverable(int $userId, bool $on): void
+{
+    $changed = run_query('UPDATE portfolio_settings SET is_discoverable = ? WHERE user_id = ? AND is_discoverable <> ?', [(int) $on, $userId, (int) $on])->rowCount();
+    if ($changed) {
+        add_activity($userId, $on ? 'portfolio.listed' : 'portfolio.unlisted');
+    }
+}
+
+function set_search_text(int $userId, ?string $title, ?string $description): void
+{
+    run_query('UPDATE portfolio_settings SET seo_title = ?, seo_description = ? WHERE user_id = ?', [$title, $description, $userId]);
+    add_activity($userId, 'portfolio.search_saved');
 }

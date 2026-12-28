@@ -7,17 +7,21 @@ $part = static fn (string $heading, ?string $text): string => $text === null ? '
 $facts = array_filter(['Role' => $project['role'], 'Category' => $project['category'], 'Status' => $project['dev_status']]);
 $player = $project['video_url'] === null ? null : video_player($project['video_url']);
 $allLinks = array_filter([['Live site', $project['live_url']], ['GitHub', $project['github_url']], ['Figma', $project['figma_url']]], static fn (array $link): bool => $link[1] !== null);
-foreach ($links as $link) {
-    $allLinks[] = [$link['label'], $link['url']];
+// Not named $link: that is the helper that builds addresses inside this portfolio.
+foreach ($links as $extra) {
+    $allLinks[] = [$extra['label'], $extra['url']];
 }
 ?>
 <article class="case">
     <header class="case__head stack">
+<?php if (!$project['is_published']): ?>
+        <p><?= component('tag', ['label' => 'Draft, hidden from visitors', 'icon' => 'pencil-simple']) ?></p>
+<?php endif ?>
         <h1><?= e($project['title']) ?></h1>
         <p class="case__lead"><?= e($project['short_description']) ?></p>
     </header>
 <?php if ($project['cover_public_id']): ?>
-    <img class="case__cover" src="<?= e(media_url($project['cover_public_id'])) ?>" srcset="<?= e(media_url($project['cover_public_id'], 'thumb') . ' 480w, ' . media_url($project['cover_public_id']) . ' 1600w') ?>" sizes="(min-width: 75rem) 75rem, 100vw" alt="<?= e($project['cover_alt']) ?>" width="<?= e($project['cover_width']) ?>" height="<?= e($project['cover_height']) ?>">
+    <img class="case__cover" src="<?= e(media_url($project['cover_public_id'])) ?>" srcset="<?= e(media_srcset($project['cover_public_id'], (int) $project['cover_width'], (int) $project['cover_height'])) ?>" sizes="(min-width: 75rem) 75rem, 100vw" alt="<?= e($project['cover_alt']) ?>" width="<?= e($project['cover_width']) ?>" height="<?= e($project['cover_height']) ?>">
 <?php endif ?>
     <?= $part('Overview', $project['full_description']) . $part('Problem', $project['problem']) . $part('Solution', $project['solution']) ?>
 
@@ -54,7 +58,7 @@ foreach ($links as $link) {
 <?php if ($images): ?>
         <div class="case__gallery">
 <?php foreach ($images as $i => $image): ?>
-            <img src="<?= e(media_url($image['public_id'])) ?>" srcset="<?= e(media_url($image['public_id'], 'thumb') . ' 480w, ' . media_url($image['public_id']) . ' 1600w') ?>" sizes="(min-width: 45rem) 50vw, 100vw" alt="<?= e($image['alt_text'] ?? "{$project['title']}, image " . ($i + 1)) ?>" width="<?= e($image['width']) ?>" height="<?= e($image['height']) ?>" loading="lazy">
+            <img src="<?= e(media_url($image['public_id'])) ?>" srcset="<?= e(media_srcset($image['public_id'], (int) $image['width'], (int) $image['height'])) ?>" sizes="(min-width: 45rem) 50vw, 100vw" alt="<?= e($image['alt_text'] ?? "{$project['title']}, image " . ($i + 1)) ?>" width="<?= e($image['width']) ?>" height="<?= e($image['height']) ?>" loading="lazy">
 <?php endforeach ?>
         </div>
 <?php endif ?>
@@ -72,4 +76,8 @@ foreach ($links as $link) {
         </ul>
     </section>
 <?php endif ?>
+    <nav class="cluster" aria-label="More">
+        <?= component('button', ['label' => 'View all projects', 'icon' => 'arrow-left', 'href' => $link('projects')]) ?>
+
+    </nav>
 </article>

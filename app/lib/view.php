@@ -26,6 +26,9 @@ function show_page(string $name, array $data = [], int $status = 200, string $la
     // Read the account and messages first: they may set cookies, which must go out before the page.
     $data['viewer'] = array_key_exists('viewer', $data) ? $data['viewer'] : current_user();
     $data['flashes'] ??= take_flashes();
+    if ($layout === 'dashboard') {
+        $data['unread'] ??= count_messages((int) $data['viewer']['id'], 'unread');
+    }
     $content = render("pages/$name", $data);
     $html = render("layouts/$layout", ['content' => $content] + $data);
     http_response_code($status);

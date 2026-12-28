@@ -29,6 +29,7 @@ require __DIR__ . '/lib/mail.php';
 require __DIR__ . '/lib/forms.php';
 require __DIR__ . '/lib/upload.php';
 require __DIR__ . '/lib/dates.php';
+require __DIR__ . '/lib/portfolio_parts.php';
 require __DIR__ . '/content-kinds.php';
 require __DIR__ . '/repositories/accounts.php';
 require __DIR__ . '/repositories/security.php';
@@ -38,6 +39,8 @@ require __DIR__ . '/repositories/profiles.php';
 require __DIR__ . '/repositories/projects.php';
 require __DIR__ . '/repositories/content.php';
 require __DIR__ . '/repositories/overview.php';
+require __DIR__ . '/repositories/public.php';
+require __DIR__ . '/repositories/messages.php';
 
 register_error_handling();
 

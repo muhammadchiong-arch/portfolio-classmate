@@ -226,3 +226,10 @@ function media_url(?string $publicId, string $size = 'large'): ?string
 {
     return $publicId === null ? null : config('BASE_URL') . "/media.php?f=$publicId" . ($size === 'large' ? '' : "&s=$size");
 }
+
+/** Both sizes of an uploaded image, so a browser can load the one that fits. $width and $height are those of the large one. */
+function media_srcset(string $publicId, int $width, int $height): string
+{
+    $small = (int) round($width * min(1, IMAGE_SIZES['thumb'] / max($width, $height)));
+    return media_url($publicId, 'thumb') . " {$small}w, " . media_url($publicId) . " {$width}w";
+}

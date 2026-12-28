@@ -7,7 +7,8 @@ function page_overview(): void
     $userId = (int) $user['id'];
     $here = dashboard_url();
     $counts = own_counts($userId);
-    $isPublished = (bool) find_settings($userId)['is_published'];
+    $settings = find_settings($userId);
+    $isPublished = (bool) $settings['is_published'];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         verify_csrf();
@@ -28,7 +29,8 @@ function page_overview(): void
 
     $profile = find_profile($userId);
     show_page('dashboard/index', [
-        'title' => 'Overview', 'user' => $user, 'isPublished' => $isPublished, 'counts' => $counts, 'activity' => recent_activity($userId, 8), 'hasResume' => $profile['resume_public_id'] !== null,
+        'title' => 'Overview', 'user' => $user, 'isPublished' => $isPublished, 'isDiscoverable' => (bool) $settings['is_discoverable'], 'scripts' => ['copy'],
+         'counts' => $counts, 'activity' => recent_activity($userId, 8), 'hasResume' => $profile['resume_public_id'] !== null,
         'steps' => [
             ['Add your professional title and a short intro', dashboard_url('profile'), $profile['professional_title'] !== null && $profile['intro'] !== null],
             ['Add your first project', dashboard_url('project-edit'), $counts['projects'] > 0],
@@ -43,7 +45,9 @@ function activity_text(string $action, ?string $subject): ?string
 {
     $whole = [
         'account.created' => 'Created your account', 'account.password_changed' => 'Changed your password', 'account.email_changed' => 'Changed your email',
-        'account.username_changed' => 'Changed your username', 'profile.saved' => 'Edited your profile',
+        'account.username_changed' => 'Changed your username', 'account.exported' => 'Downloaded your data', 'message.deleted' => 'Deleted a message',
+        'portfolio.search_saved' => 'Edited your search result', 'portfolio.listed' => 'Allowed search engines to list your portfolio', 'portfolio.unlisted' => 'Asked search engines not to list your portfolio',
+        'profile.saved' => 'Edited your profile',
         'profile.photo_uploaded' => 'Uploaded a photo', 'profile.photo_removed' => 'Removed your photo', 'profile.logo_uploaded' => 'Uploaded a logo', 'profile.logo_removed' => 'Removed your logo',
         'profile.resume_uploaded' => 'Uploaded a resume', 'profile.resume_removed' => 'Removed your resume',
         'portfolio.publish' => 'Published your portfolio', 'portfolio.unpublish' => 'Unpublished your portfolio',

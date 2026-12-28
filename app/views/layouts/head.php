@@ -1,5 +1,8 @@
 <?php
-/** The top of every page. Draw all components before this file, so that their styles are included. */
+/**
+ * The top of every page. Draw all components before this file, so that their styles are included.
+ * Optional, for search engines and shared links: description, canonical, shareImage, person.
+ */
 $fonts ??= FONT_PAIRINGS[0];
 $components = used_components();
 ?>
@@ -12,6 +15,23 @@ $components = used_components();
 <?php if (!empty($noindex)): ?>
     <meta name="robots" content="noindex">
 <?php endif ?>
+<?php if (!empty($description)): ?>
+    <meta name="description" content="<?= e($description) ?>">
+    <link rel="canonical" href="<?= e($canonical) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= e($title) ?>">
+    <meta property="og:description" content="<?= e($description) ?>">
+    <meta property="og:url" content="<?= e($canonical) ?>">
+    <meta property="og:site_name" content="<?= e(config('APP_NAME')) ?>">
+<?php if (!empty($shareImage)): ?>
+    <meta property="og:image" content="<?= e($shareImage) ?>">
+<?php endif ?>
+<?php endif ?>
+<?php if (!empty($person)): /* HEX_TAG writes < as a code, so the data cannot end the tag early. */ ?>
+    <script type="application/ld+json"><?= json_encode($person, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) ?></script>
+<?php endif ?>
+    <link rel="icon" href="<?= e(asset('icons/favicon.svg')) ?>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="<?= e(asset('icons/favicon-180.png')) ?>">
 <?php foreach (preload_fonts($fonts) as $font): ?>
     <link rel="preload" href="<?= e(config('BASE_URL') . "/assets/fonts/$font") ?>" as="font" type="font/woff2" crossorigin>
 <?php endforeach ?>

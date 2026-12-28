@@ -117,7 +117,7 @@ Each supports create, edit, delete, reorder, and hide.
 | L2 | Change email or password (current password needed) | D11 | `users`, `remember_tokens` | O1 | 4 |
 | L3 | SEO title and description | D11 | `portfolio_settings` | O1 | 7 |
 | L4 | Discovery switch | D11 | `portfolio_settings` | O1 | 7 |
-| L5 | Export my data as JSON | D11 | every user-owned table except secrets | O1 | 6 |
+| L5 | Export my data as JSON | D11 | every user-owned table except secrets | O1 | 7 |
 | L6 | Delete account (password and typed username needed) | D11 | `users`, `files`, everything by cascade | O1 | 4, files proven in 5 |
 
 ### Public pages

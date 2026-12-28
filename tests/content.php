@@ -255,7 +255,7 @@ echo "\nOverview\n";
 $home = dashboard_url();
 $ben->get($home);
 check('a new account sees the checklist', $ben->has('0 of 4 done') && $ben->has('Private'));
-check('the numbers are its own', preg_match_all('/numbers__value">(\d+)</', $ben->body, $match) && $match[1] === ['0', '0', '1', '1'], implode(' ', $match[1]));
+check('the numbers are its own', preg_match_all('/numbers__value">(\d+)</', $ben->body, $match) && $match[1] === ['0', '0', '1', '1', '0'], implode(' ', $match[1]));
 check('recent activity shows its own actions only', $ben->has('Added experience: Assistant') && !$ben->has('Coordinator') && $ben->has('Created your account'));
 check('script tags in activity are plain text', $ana->get($home)->has('Edited service: ' . $script) && !str_contains($ana->body, '<script>'));
 

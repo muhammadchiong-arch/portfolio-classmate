@@ -1,5 +1,5 @@
 <?php
-/** Private pages: title, content, viewer. Optional: section (the menu item to mark), styles, scripts. */
+/** Private pages: title, content, viewer, unread (number of messages). Optional: section (the menu item to mark), styles, scripts. */
 $styles = [...($styles ?? []), 'platform'];
 $here = $section ?? basename((string) $_SERVER['SCRIPT_NAME'], '.php');
 // A page joins this list when it exists.
@@ -11,11 +11,12 @@ $links = [
     'experience' => ['Experience', 'briefcase'],
     'education' => ['Education', 'graduation-cap'],
     'services' => ['Services', 'handshake'],
+    'messages' => ['Messages', 'envelope-simple'],
     'settings' => ['Settings', 'gear'],
 ];
 $items = [];
 foreach ($links as $page => [$label, $iconName]) {
-    $items[] = ['label' => $label, 'icon' => $iconName, 'href' => dashboard_url($page), 'current' => $page === $here];
+    $items[] = ['label' => $label, 'icon' => $iconName, 'href' => dashboard_url($page), 'current' => $page === $here] + ($page === 'messages' ? ['count' => $unread, 'count_label' => 'unread'] : []);
 }
 $sidebar = component('sidebar', [
     'name' => config('APP_NAME'),

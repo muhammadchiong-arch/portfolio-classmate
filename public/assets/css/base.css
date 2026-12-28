@@ -95,3 +95,4 @@ main:focus { outline: none; }
 /* Scroll reveal. reveal.js adds is-waiting, so nothing is hidden without JavaScript. */
 [data-reveal] { transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
 [data-reveal].is-waiting { opacity: 0; transform: translateY(var(--rise)); }
+@media print { [data-reveal].is-waiting { opacity: 1; transform: none; } }

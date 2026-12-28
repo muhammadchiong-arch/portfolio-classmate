@@ -11,6 +11,8 @@ const RATE_LIMITS = [
     'register-ip' => [10, 3600],
     'upload' => [200, 3600],
     'username-ip' => [60, 600],
+    'contact-ip' => [5, 3600],
+    'contact-owner' => [30, 3600],
 ];
 
 /**

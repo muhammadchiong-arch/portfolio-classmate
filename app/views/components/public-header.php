@@ -7,7 +7,7 @@ $logo = $props['logo'] ?? null;
 ?>
 <header class="public-header" data-public-header>
     <div class="public-header__inner">
-        <a class="public-header__name" href="<?= e($props['home']) ?>"><?php if ($logo): ?><img src="<?= e($logo['src']) ?>" alt="<?= e($props['name']) ?>" width="<?= e($logo['width']) ?>" height="<?= e($logo['height']) ?>"><?php else: ?><?= e($props['name']) ?><?php endif ?></a>
+        <a class="public-header__name" href="<?= e($props['home']) ?>"><?php if ($logo): ?><img src="<?= e($logo['src']) ?>" alt="<?= e($props['name']) ?>" width="<?= e($logo['width']) ?>" height="<?= e($logo['height']) ?>"><?php else: ?><span><?= e($props['name']) ?></span><?php endif ?></a>
         <nav class="public-header__nav" id="<?= e($id) ?>" aria-label="<?= e($props['label'] ?? 'Main') ?>">
 <?php if (!empty($props['links'])): ?>
             <ul class="public-header__links">

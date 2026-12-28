@@ -4,12 +4,14 @@ declare(strict_types=1);
 /**
  * Sends a plain text email. Returns false when it could not be sent; the reason goes to the log.
  * With MAIL_MODE 'file', the email is saved in storage/mail instead, for testing.
+ * $replyTo: [address, name] of the person an answer should go to. They are never the sender,
+ * because mail servers reject messages that claim to come from someone else.
  */
-function send_mail(string $to, string $subject, string $body): bool
+function send_mail(string $to, string $subject, string $body, ?array $replyTo = null): bool
 {
     if (config('MAIL_MODE') === 'file') {
         $file = APP_ROOT . '/storage/mail/' . gmdate('Y-m-d-His') . '-' . bin2hex(random_bytes(4)) . '.txt';
-        $saved = @file_put_contents($file, "To: $to\nSubject: $subject\n\n$body\n");
+        $saved = @file_put_contents($file, "To: $to\n" . ($replyTo ? "Reply-To: $replyTo[1] <$replyTo[0]>\n" : '') . "Subject: $subject\n\n$body\n");
         if ($saved === false) {
             write_log('Email could not be saved in storage/mail.');
         }
@@ -33,6 +35,9 @@ function send_mail(string $to, string $subject, string $body): bool
         $mail->XMailer = ' ';
         $mail->setFrom((string) config('MAIL_FROM'), (string) config('APP_NAME'));
         $mail->addAddress($to);
+        if ($replyTo) {
+            $mail->addReplyTo($replyTo[0], $replyTo[1]);
+        }
         $mail->Subject = $subject;
         $mail->Body = $body;
         return $mail->send();

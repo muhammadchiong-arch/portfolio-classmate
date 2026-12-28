@@ -10,6 +10,8 @@ function page_settings(): void
     $form = '';
     $errors = [];
     $values = ['full_name' => $user['full_name'], 'username' => $user['username'], 'email' => $user['email']];
+    $settings = find_settings($id);
+    $values += ['is_discoverable' => (bool) $settings['is_discoverable'], 'seo_title' => (string) $settings['seo_title'], 'seo_description' => (string) $settings['seo_description']];
     $status = 200;
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,6 +20,8 @@ function page_settings(): void
         $values = match ($form) {
             'names' => ['full_name' => input_line('full_name'), 'username' => strtolower(input_line('username'))] + $values,
             'email' => ['email' => strtolower(input_line('email'))] + $values,
+            'discovery' => ['is_discoverable' => input_checked('is_discoverable')] + $values,
+            'search' => ['seo_title' => input_line('seo_title'), 'seo_description' => input_line('seo_description')] + $values,
             default => $values,
         };
         $errors = match ($form) {
@@ -25,6 +29,9 @@ function page_settings(): void
             'email' => save_email($user, $values['email']),
             'password' => save_password($user),
             'display' => save_display(),
+            'discovery' => save_discovery($id, $values['is_discoverable']),
+            'search' => save_search_text($id, $values),
+            'export' => send_export($user),
             'delete' => save_delete($user),
             default => not_found(),
         };
@@ -32,7 +39,7 @@ function page_settings(): void
         $status = 422;
     }
 
-    show_page('dashboard/settings', ['title' => 'Settings', 'user' => $user, 'form' => $form, 'errors' => $errors, 'values' => $values,
+    show_page('dashboard/settings', ['title' => 'Settings', 'user' => $user, 'form' => $form, 'errors' => $errors, 'values' => $values, 'isPublished' => (bool) $settings['is_published'],
         'deleting' => $form === 'delete' || isset($_GET['delete']), 'scripts' => ['form', 'username-check']], $status, 'dashboard');
 }
 
@@ -134,6 +141,37 @@ function save_display(): array
     setcookie('pp_scheme', $scheme, cookie_options(time() + 365 * 86400));
     flash('Display saved');
     redirect(dashboard_url('settings'));
+}
+
+/** Publishing makes the address work. This second switch decides whether search engines may list it. */
+function save_discovery(int $userId, bool $on): array
+{
+    set_discoverable($userId, $on);
+    flash($on ? 'Search engines may list your portfolio' : 'Search engines are asked not to list your portfolio');
+    redirect(dashboard_url('settings') . '#discovery');
+}
+
+function save_search_text(int $userId, array $values): array
+{
+    $errors = array_filter(['seo_title' => check_length($values['seo_title'], 70), 'seo_description' => check_length($values['seo_description'], 160)]);
+    if ($errors) {
+        return $errors;
+    }
+    set_search_text($userId, blank_to_null($values['seo_title']), blank_to_null($values['seo_description']));
+    flash('Search result saved');
+    redirect(dashboard_url('settings') . '#search');
+}
+
+/** Sends everything stored about the owner as one file. Passwords and login codes are left out. */
+function send_export(array $user): never
+{
+    require APP_ROOT . '/app/repositories/export.php';
+    $json = json_encode(export_account((int) $user['id']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+    add_activity((int) $user['id'], 'account.exported');
+    header('Content-Type: application/json; charset=utf-8');
+    header('Content-Disposition: attachment; filename="portfolio-data-' . $user['username'] . '-' . gmdate('Y-m-d') . '.json"');
+    echo $json;
+    exit;
 }
 
 function save_delete(array $user): array

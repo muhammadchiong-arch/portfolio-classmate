@@ -79,3 +79,11 @@ body:has(.save-bar) .toasts { bottom: calc(var(--space-96) + env(safe-area-inset
 .numbers__value { font-family: var(--font-heading); font-size: var(--size-h2); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-16); padding-block: var(--space-12); overflow-wrap: anywhere; }
 .activity li + li { border-top: 1px solid var(--border); }
+.address { display: grid; justify-items: start; gap: var(--space-8); }
+.address a { display: inline-flex; align-items: center; min-height: var(--target); overflow-wrap: anywhere; }
+
+/* Messages */
+.filters { --gap: var(--space-4); margin-bottom: var(--space-24); }
+.list-rows + .pagination { margin-top: var(--space-24); }
+.message { --gap: var(--space-24); overflow-wrap: anywhere; }
+.message__body { --gap: var(--space-16); padding-block: var(--space-24); border-block: 1px solid var(--border); }

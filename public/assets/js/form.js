@@ -5,8 +5,15 @@ const dirty = new Set();
 // A form can hold other buttons too, such as those of the gallery.
 const mainButton = (form) => form.querySelector('[data-main-submit]') ?? form.querySelector('button[type="submit"]');
 
-// After a mistake, start at the summary so that screen readers announce it.
-document.querySelector('[data-error-summary]')?.focus();
+// After a mistake or a sent message, start there so that screen readers announce it.
+const start = document.querySelector('[data-error-summary], [data-focus]');
+if (start) {
+    start.focus();
+    // With a #part in the address, the browser goes there while loading and drops the focus. Take it back once.
+    window.addEventListener('load', () => setTimeout(() => {
+        if (document.activeElement === document.body) start.focus();
+    }), { once: true });
+}
 
 for (const form of document.querySelectorAll('[data-form]')) {
     const warn = form.hasAttribute('data-warn-unsaved');

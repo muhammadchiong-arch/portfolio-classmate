@@ -109,6 +109,16 @@ These work the same way, so they share one page controller, one repository, and 
 
 `php tests/content.php` checks create, edit, delete, reorder, and hide for each kind, that two accounts cannot reach each other's entries, and the overview page.
 
+### Public pages
+
+`app/repositories/public.php` is the only file that reads content for visitors. Its queries ask only for visible rows, and a hidden contact detail comes back from the database as NULL. A template therefore never holds a hidden value, so it cannot print one by mistake, in the page or in the structured data. A new public page should read through this file too.
+
+`open_portfolio()` decides who may see a portfolio: anyone when it is published, its owner with `?preview=1`, and otherwise nobody, with the same 404 as a username that does not exist.
+
+The data export reads the tables listed in `app/repositories/export.php`. A test fails when a new table belongs to a user but is not listed there, either as exported or as left out on purpose.
+
+`php tests/public.php` checks this section: the content cases, hidden content in every theme, the contact form, messages, search engines, and the export.
+
 ## 7. Themes and design
 
 - **Components** live in `app/views/components`, one PHP file each, drawn with `component('button', [...])`. Values are escaped inside the component. A page loads the CSS and JavaScript of the components it used, and nothing else, without a build step.
@@ -136,7 +146,7 @@ So text fields must not sit directly on `--surface-3`. Dialogs that contain a fo
 
 ## 8. Email
 
-PHPMailer sends through SMTP. Locally, each email is written to `storage/mail/` instead. Contact messages are saved first and emailed second, with the visitor's address as Reply-To, never as From.
+PHPMailer sends through SMTP. Locally, each email is written to `storage/mail/` instead. Contact messages are saved first and emailed second, with the visitor's address as Reply-To, never as From. A failed email is logged and does not lose the message.
 
 ## 9. JavaScript
 
