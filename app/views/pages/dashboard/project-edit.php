@@ -66,7 +66,7 @@ $linksTab = $text('live_url', $address) . $text('github_url', $address) . $text(
 <?php endif ?>
 </div>
 <?php if (!$isNew && $isOn && !$isPublished): ?>
-<div class="notice"><?= component('alert', ['title' => 'Visitors cannot see this yet', 'text' => 'A published project appears once your portfolio is published too.']) ?></div>
+<div class="notice"><?= component('alert', ['title' => 'Visitors cannot see this yet', 'body_html' => '<p>A published project appears once your portfolio is published too. <a href="' . e(dashboard_url() . '#status') . '">Publish it on the overview page</a>.</p>']) ?></div>
 <?php endif ?>
 
 <?php if (!$isNew): ?>

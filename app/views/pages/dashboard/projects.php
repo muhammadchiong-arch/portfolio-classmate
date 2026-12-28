@@ -14,7 +14,7 @@ $published = array_filter($projects, static fn (array $row): bool => (bool) $row
 
 <?php else: ?>
 <?php if ($published && !$isPublished): ?>
-<div class="notice"><?= component('alert', ['title' => 'Visitors cannot see these yet', 'text' => 'A published project appears once your portfolio is published too.']) ?></div>
+<div class="notice"><?= component('alert', ['title' => 'Visitors cannot see these yet', 'body_html' => '<p>A published project appears once your portfolio is published too. <a href="' . e(dashboard_url() . '#status') . '">Publish it on the overview page</a>.</p>']) ?></div>
 <?php endif ?>
 <ul class="list-rows" data-reorder="project-order">
 <?php foreach ($projects as $i => $row):

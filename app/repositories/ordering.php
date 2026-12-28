@@ -4,7 +4,10 @@ declare(strict_types=1);
 /** Shared by every list that owners can reorder. */
 
 /** The lists, and the column that groups them when there is one list per parent. Table names come only from here. */
-const ORDERED_LISTS = ['projects' => null, 'social_links' => null, 'project_images' => 'project_id'];
+const ORDERED_LISTS = [
+    'projects' => null, 'social_links' => null, 'project_images' => 'project_id', 'skill_categories' => null, 'skills' => 'category_id',
+    'experiences' => null, 'education' => null, 'services' => null,
+];
 
 function order_scope(string $table, int $userId, ?int $parentId): array
 {

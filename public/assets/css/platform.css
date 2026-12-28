@@ -56,3 +56,26 @@ body:has(.save-bar) .toasts { bottom: calc(var(--space-96) + env(safe-area-inset
 .drag-handle { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: var(--target); height: var(--target); margin-left: calc(-1 * var(--space-8)); color: var(--text-2); cursor: grab; touch-action: none; }
 .is-dragged { z-index: 10; background: var(--surface-2); }
 .is-dragged .drag-handle { cursor: grabbing; }
+
+/* Content lists and their forms */
+.form--page { margin-top: var(--space-24); }
+.month-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: start; gap: var(--space-24) var(--space-16); }
+/* "I still do this" makes the end date meaningless. The server ignores it too. */
+.form:has([name="is_current"]:checked) [data-field="end_date"] { display: none; }
+.group-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-12); }
+.group-head h2 { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.page-head + .panel { padding-top: 0; }
+
+/* Overview */
+.checklist, .activity { display: grid; }
+.checklist__item { display: flex; align-items: center; gap: var(--space-12); min-height: var(--target); }
+.checklist__item .icon { flex: none; color: var(--text-2); }
+.checklist__item.is-done { color: var(--text-2); }
+.checklist__item.is-done .icon { color: var(--success); }
+.checklist__item a { display: inline-flex; align-items: center; min-height: var(--target); }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-16); }
+.numbers a { display: grid; min-height: var(--target); color: inherit; text-decoration: none; }
+.numbers a:hover .small { text-decoration: underline; }
+.numbers__value { font-family: var(--font-heading); font-size: var(--size-h2); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-16); padding-block: var(--space-12); overflow-wrap: anywhere; }
+.activity li + li { border-top: 1px solid var(--border); }

@@ -103,6 +103,12 @@ The gallery has its own form, separate from the project's, so its changes save a
 
 **Deletion order:** collect file names, delete rows, then delete files. If the last step fails, the file is unreachable because nothing serves a file without a row, and the failure is logged.
 
+### Skills, experience, education, and services
+
+These work the same way, so they share one page controller, one repository, and one form. `app/content-kinds.php` describes each kind: its table, page, and fields. Adding a field means adding one line there and one column in the database. Table and column names come only from that file, never from the browser.
+
+`php tests/content.php` checks create, edit, delete, reorder, and hide for each kind, that two accounts cannot reach each other's entries, and the overview page.
+
 ## 7. Themes and design
 
 - **Components** live in `app/views/components`, one PHP file each, drawn with `component('button', [...])`. Values are escaped inside the component. A page loads the CSS and JavaScript of the components it used, and nothing else, without a build step.

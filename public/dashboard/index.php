@@ -2,6 +2,6 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../../app/bootstrap.php';
+require APP_ROOT . '/app/pages/overview.php';
 
-$user = require_login();
-show_page('dashboard/index', ['title' => 'Overview', 'user' => $user], 200, 'dashboard');
+page_overview();

@@ -51,11 +51,11 @@ Rules O1 to O3 take the user ID from the session only. A user ID in a URL, form,
 
 | ID | Feature | Page | Tables | Rule | Phase |
 |---|---|---|---|---|---|
-| B1 | Publish status, publish and unpublish, public link, copy button | D1 | `portfolio_settings`, `users` | O1 | 6 |
-| B2 | Setup checklist | D1 | `portfolio_profiles`, `projects`, `portfolio_settings` | O1 | 6 |
-| B3 | Counts: projects, published, skills, experience, unread messages | D1 | `projects`, `skills`, `experiences`, `contact_messages` | O1 | 6 |
+| B1 | Publish status, publish and unpublish. The public link and its copy button come with the page they point to. | D1 | `portfolio_settings`, `users` | O1 | 6, link in 7 |
+| B2 | Setup checklist. The design step comes with the theme editor. | D1 | `portfolio_profiles`, `projects`, `portfolio_settings` | O1 | 6, design in 8 |
+| B3 | Counts: projects, published, skills, experience, unread messages | D1 | `projects`, `skills`, `experiences`, `contact_messages` | O1 | 6, unread in 7 |
 | B4 | Recent activity | D1 | `activity_logs` | O1 | 6 |
-| B5 | Quick actions (links only) | D1 | none | O1 | 6 |
+| B5 | Quick actions (links only) | D1 | none | O1 | 6, Customize design in 8 |
 
 ### Profile
 

@@ -7,6 +7,10 @@ $links = [
     'index' => ['Overview', 'house'],
     'profile' => ['Profile', 'user'],
     'projects' => ['Projects', 'folder'],
+    'skills' => ['Skills', 'wrench'],
+    'experience' => ['Experience', 'briefcase'],
+    'education' => ['Education', 'graduation-cap'],
+    'services' => ['Services', 'handshake'],
     'settings' => ['Settings', 'gear'],
 ];
 $items = [];

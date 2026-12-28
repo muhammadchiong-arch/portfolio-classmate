@@ -170,6 +170,13 @@ foreach ($colors as $color): ?>
             <?= $show('With error', component('switch', ['style' => 'checkbox', 'name' => 'check-error', 'label' => 'I agree to the terms', 'error' => 'Tick this box to create your account.'])) ?>
 
         </div>
+        <h3>Icon picker</h3>
+        <?= component('icon-picker', ['name' => 'icon-demo', 'label' => 'Icon', 'value' => 'camera', 'options' => array_slice(ICON_CHOICES, 0, 24)]) ?>
+
+        <?= component('icon-picker', ['name' => 'icon-error', 'label' => 'Icon, with error', 'options' => array_slice(ICON_CHOICES, 24, 6), 'error' => 'Choose one of the icons shown.']) ?>
+
+        <?= component('icon-picker', ['name' => 'icon-off', 'label' => 'Icon, disabled', 'options' => array_slice(ICON_CHOICES, 30, 6), 'disabled' => true]) ?>
+
     </section>
 
     <?= $open('File upload') ?>
