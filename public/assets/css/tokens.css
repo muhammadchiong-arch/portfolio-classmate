@@ -1,0 +1,176 @@
+/* Design tokens. This is the only file with raw color values.
+   Every other style sheet uses these names. app/themes.php repeats the few
+   colors the server needs, and tests/design.php checks that they match. */
+
+:root {
+    /* Space, 4 to 128 px */
+    --space-4: 0.25rem;
+    --space-8: 0.5rem;
+    --space-12: 0.75rem;
+    --space-16: 1rem;
+    --space-24: 1.5rem;
+    --space-32: 2rem;
+    --space-48: 3rem;
+    --space-64: 4rem;
+    --space-96: 6rem;
+    --space-128: 8rem;
+    --page-width: 75rem;
+    --form-width: 45rem;
+    --text-width: 65ch;
+    --target: 2.75rem; /* 44 px, the smallest comfortable touch area */
+
+    /* Shape */
+    --radius-control: 0.625rem;
+    --radius-card: 1rem;
+    --radius-full: 999px;
+
+    /* Type */
+    --font-heading: "Bricolage Grotesque", "Bricolage-fallback", system-ui, sans-serif;
+    --font-body: "Geist", "Geist-fallback", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --size-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+    --size-h1: clamp(2rem, 1.5rem + 2vw, 3rem);
+    --size-h2: clamp(1.5rem, 1.3rem + 1vw, 2.125rem);
+    --size-h3: 1.25rem;
+    --size-body: 1rem;
+    --size-small: 0.875rem;
+
+    /* Motion. The scale and distance values become "no movement" below. */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --press: 0.97;
+    --pop: 0.97;
+    --zoom: 1.02;
+    --rise: 1rem;
+    --slide: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --press: 1;
+        --pop: 1;
+        --zoom: 1;
+        --rise: 0;
+        --slide: 0;
+    }
+}
+
+/* Font pairings an owner can choose from. The first is the default above. */
+[data-fonts="geist"] {
+    --font-heading: "Geist", "Geist-fallback", system-ui, sans-serif;
+}
+[data-fonts="system"] {
+    --font-heading: system-ui, sans-serif;
+    --font-body: system-ui, sans-serif;
+    --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* Themes. "system" is for the platform's own pages: light, or dark if the
+   visitor's device is set to dark. */
+:root,
+[data-theme="light-corporate"] {
+    color-scheme: light;
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #ECEFF3;
+    --surface-3: var(--surface);
+    --text: #14181F;
+    --text-2: #4A5361;
+    --text-muted: #5F6978;
+    --border: #DCE1E8;
+    --border-input: #7D8796;
+    --accent: #1F4FD8;
+    --on-accent: #FFFFFF;
+    --success: #0D6E4A;
+    --warning: #8A5A00;
+    --error: #B52836;
+    --on-error: #FFFFFF;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16);
+    --scrim: rgb(0 0 0 / 0.4);
+}
+
+[data-theme="dark-minimalist"] {
+    color-scheme: dark;
+    --bg: #0B0D10;
+    --surface: #141820;
+    --surface-2: #1C222C;
+    --surface-3: #222A35;
+    --text: #F5F7FA;
+    --text-2: #929BAA;
+    --text-muted: #8791A1;
+    --border: #29313D;
+    --border-input: #667183;
+    --accent: #648CFF;
+    --on-accent: #0B0D10;
+    --success: #42C995;
+    --warning: #F5B942;
+    --error: #F16B75;
+    --on-error: #0B0D10;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+    --scrim: rgb(0 0 0 / 0.6);
+}
+
+[data-theme="modern-blue"] {
+    color-scheme: dark;
+    --bg: #0A1530;
+    --surface: #111F42;
+    --surface-2: #182A56;
+    --surface-3: var(--surface);
+    --text: #F2F5FC;
+    --text-2: #A9B6D3;
+    --text-muted: #8E9DBF;
+    --border: #24386B;
+    --border-input: #6B7CA3;
+    --accent: #7FB2FF;
+    --on-accent: #0A1530;
+    --success: #42C995;
+    --warning: #F5B942;
+    --error: #FF8A93;
+    --on-error: #0A1530;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+    --scrim: rgb(0 0 0 / 0.6);
+}
+
+[data-theme="neutral-professional"] {
+    color-scheme: light;
+    --bg: #EFF0EF;
+    --surface: #FAFAFA;
+    --surface-2: #E3E5E3;
+    --surface-3: var(--surface);
+    --text: #191B1A;
+    --text-2: #4B504D;
+    --text-muted: #5B615E;
+    --border: #D0D4D1;
+    --border-input: #7A817D;
+    --accent: #1E6B52;
+    --on-accent: #FFFFFF;
+    --success: #0D6E4A;
+    --warning: #8A5A00;
+    --error: #B52836;
+    --on-error: #FFFFFF;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16);
+    --scrim: rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+    /* Same values as dark-minimalist. CSS cannot reuse a block, so tests/design.php compares them. */
+    [data-theme="system"] {
+        color-scheme: dark;
+        --bg: #0B0D10;
+        --surface: #141820;
+        --surface-2: #1C222C;
+        --surface-3: #222A35;
+        --text: #F5F7FA;
+        --text-2: #929BAA;
+        --text-muted: #8791A1;
+        --border: #29313D;
+        --border-input: #667183;
+        --accent: #648CFF;
+        --on-accent: #0B0D10;
+        --success: #42C995;
+        --warning: #F5B942;
+        --error: #F16B75;
+        --on-error: #0B0D10;
+        --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+        --scrim: rgb(0 0 0 / 0.6);
+    }
+}

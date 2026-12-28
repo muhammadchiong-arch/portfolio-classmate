@@ -1,0 +1,9 @@
+.alert { display: flex; gap: var(--space-12); padding: var(--space-16); border: 1px solid var(--tone); border-radius: var(--radius-card); background: var(--surface); }
+.alert > .icon { margin-top: 0.125rem; color: var(--tone); }
+.alert__text { display: grid; gap: var(--space-4); min-width: 0; }
+.alert__actions { margin-top: var(--space-8); }
+.alert--info { --tone: var(--border-input); }
+.alert--info > .icon { color: var(--text); }
+.alert--success { --tone: var(--success); }
+.alert--warning { --tone: var(--warning); }
+.alert--error { --tone: var(--error); }

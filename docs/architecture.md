@@ -75,7 +75,7 @@ The IP is the one that connected (`REMOTE_ADDR`). Headers that claim another IP 
 ## 5. Page security
 
 - **SQL.** Emulated prepares are off, so one named placeholder cannot be used twice in a query. Repositories use separate names.
-- **Content Security Policy.** Scripts load from our own files only. The owner's accent colour goes into one `<style>` tag with a one-time code (nonce). Frames are limited to YouTube's no-cookie domain, Vimeo, and our own preview.
+- **Content Security Policy.** Scripts load from our own files only. The owner's accent color goes into one `<style>` tag with a one-time code (nonce). Frames are limited to YouTube's no-cookie domain, Vimeo, and our own preview.
 - **Video.** The app extracts the video ID and builds the embed address itself. The owner's text is never used as a frame address.
 - **No CORS headers.** Other sites have no reason to read our responses.
 
@@ -96,18 +96,22 @@ Gallery images upload one per request, so twelve large photos do not exceed the 
 
 ## 7. Themes and design
 
-- `tokens.css` holds the only raw colour values. A theme is one attribute on `<html>`, so a page cannot mix two.
+- **Components** live in `app/views/components`, one PHP file each, drawn with `component('button', [...])`. Values are escaped inside the component. A page loads the CSS and JavaScript of the components it used, and nothing else, without a build step.
+- **Style guide.** `/style-guide` shows every component in every state, in each theme. It opens only in local mode. `tests/design.php` checks the rules in Section 9 that a script can check.
+- **Without JavaScript**, menus and tabs show all their content and the navigation stays open on phones. Dialogs cannot open, so a page that deletes something must also offer a plain confirmation page.
+- **Checkbox.** The brief's list has only a switch. Registration and "Remember me" need a checkbox, so the switch component has a checkbox style. Its corners are square, because a 10px corner on a box that small looks like a radio button.
+- `tokens.css` holds the only raw color values. `app/themes.php` repeats the five per theme that the server needs, and a test keeps the two equal. A theme is one attribute on `<html>`, so a page cannot mix two.
 - Platform pages use Light Corporate or Dark Minimalist. They follow the system first; a choice is kept in a cookie so the server can print the right theme without a flash.
 - Each theme has its own hero and project layout. The landing page demo loads those same templates.
 - **Accent check.** The server tests the accent against `--bg`, `--surface`, and `--surface-2`, not only the background, because accent text appears on all three. It then shifts lightness until all reach 4.5:1.
 
-### Contrast check of the brief's colours
+### Contrast check of the brief's colors
 
 I calculated all four themes from the values in Section 9.2.
 
 | Check | Lowest result | Needed |
 |---|---|---|
-| Text, accent, and status colours on `--bg`, `--surface`, `--surface-2` | 4.68:1 (Neutral warning on `--surface-2`) | 4.5:1 |
+| Text, accent, and status colors on `--bg`, `--surface`, `--surface-2` | 4.68:1 (Neutral warning on `--surface-2`) | 4.5:1 |
 | Button text on the accent | 6.24:1 | 4.5:1 |
 | `--on-accent` as text on a red button | 6.32:1 | 4.5:1 |
 | Input border on those three surfaces | 3.15:1 | 3:1 |
@@ -127,7 +131,7 @@ Plain modules, one per behaviour. Pages work without it, except the landing demo
 
 Checked on 28 December 2026. All were downloadable from this workspace.
 
-| Item | Version | Licence |
+| Item | Version | License |
 |---|---|---|
 | PHPMailer | 7.5.0 | LGPL-2.1, confirm when added |
 | Phosphor Icons | 2.1.1 | MIT |

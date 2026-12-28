@@ -1,0 +1,3 @@
+.control--area { min-height: 6rem; resize: vertical; }
+.count { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.count.is-over { color: var(--error); font-weight: 550; }

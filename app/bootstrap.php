@@ -15,6 +15,8 @@ date_default_timezone_set('UTC');
 require __DIR__ . '/config.php';
 require __DIR__ . '/lib/http.php';
 require __DIR__ . '/lib/view.php';
+require __DIR__ . '/lib/components.php';
+require __DIR__ . '/lib/color.php';
 require __DIR__ . '/lib/errors.php';
 require __DIR__ . '/lib/router.php';
 require __DIR__ . '/lib/db.php';

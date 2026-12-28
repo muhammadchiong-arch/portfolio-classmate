@@ -1,0 +1,27 @@
+/* Shared by text field, textarea, select and file upload. */
+.field { display: grid; gap: var(--space-8); min-width: 0; }
+.field__label { font-weight: 550; line-height: 1.4; }
+.field__optional { color: var(--text-2); font-weight: 400; }
+.field__hint { color: var(--text-2); }
+.field__error { display: flex; gap: var(--space-8); color: var(--error); }
+
+.control-wrap { position: relative; }
+.control-wrap__icon { position: absolute; top: 0.75rem; right: var(--space-12); pointer-events: none; }
+
+.control {
+    display: block;
+    width: 100%;
+    min-height: var(--target);
+    padding: 0.5625rem var(--space-12);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    line-height: 1.5;
+    transition: border-color 150ms;
+}
+.control::placeholder { color: var(--text-muted); opacity: 1; }
+.control:is(:hover, .is-hover) { border-color: var(--text-2); }
+.control:is(:active, .is-pressed) { border-color: var(--text); }
+.has-error .control { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.control:disabled { border-color: var(--border); background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; opacity: 1; }
+.control[aria-busy] { padding-right: var(--space-48); }

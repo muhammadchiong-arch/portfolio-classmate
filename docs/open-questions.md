@@ -26,6 +26,8 @@ Tell me if any of these is wrong.
 | Hiding the Projects section | Project pages return 404 too, not only the section |
 | Publishing | Never blocked for missing content. The checklist suggests what to add. |
 | Featured projects | Any number. Layouts with one large slot use the first in the owner's order. |
+| Error button text | Uses the theme's own button text color, never the owner's accent text color |
+| Covers without an image | Three typographic styles, picked from the title. They use neutral colors, because the accent is reserved for actions. |
 | Background style | Three choices: plain, soft tint, fine lines |
 | Current password | Needed for email, password, and account deletion. Not for name or username. |
 | Dashboard | Follows the platform's light or dark setting, not the owner's portfolio theme |

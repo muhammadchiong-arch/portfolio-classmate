@@ -1,0 +1,30 @@
+/* Slide-in navigation for small screens. drawer.js builds it from the page's own menu.
+   It is a transition, not a keyframe animation, so closing it halfway reverses from where it is. */
+.drawer {
+    width: min(20rem, 100% - var(--space-48));
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-8) var(--space-16) var(--space-24);
+    overflow-y: auto;
+    border: 0;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transition: transform 280ms var(--ease), opacity 280ms var(--ease), overlay 280ms allow-discrete, display 280ms allow-discrete;
+}
+.drawer--start { margin-right: auto; transform: translateX(calc(-1 * var(--slide))); }
+.drawer--end { margin-left: auto; transform: translateX(var(--slide)); }
+.drawer[open] { opacity: 1; transform: none; }
+.drawer::backdrop { background: var(--scrim); opacity: 0; transition: opacity 280ms var(--ease), overlay 280ms allow-discrete, display 280ms allow-discrete; }
+.drawer[open]::backdrop { opacity: 1; }
+@starting-style {
+    .drawer--start[open] { opacity: 0; transform: translateX(calc(-1 * var(--slide))); }
+    .drawer--end[open] { opacity: 0; transform: translateX(var(--slide)); }
+    .drawer[open]::backdrop { opacity: 0; }
+}
+.drawer__head { display: flex; justify-content: flex-end; }
+.drawer .public-header__nav, .drawer .public-header__links { display: grid; justify-items: stretch; }
+.drawer .sidebar__nav { padding: 0; }
+.drawer .public-header__nav, .js .drawer .sidebar__nav { display: grid !important; }

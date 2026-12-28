@@ -1,0 +1,36 @@
+/* The real file input covers the whole area, so clicking, dropping and the keyboard all work natively. */
+.upload {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    min-height: 6rem;
+    padding: var(--space-16);
+    border: 1px dashed var(--border-input);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    transition: border-color 150ms, background-color 150ms;
+}
+.upload__preview {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--surface-2);
+}
+.upload__preview img { width: 100%; height: 100%; object-fit: cover; }
+.upload__text { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.upload__text strong { font-weight: 550; line-height: 1.4; }
+.upload__text .small { color: var(--text-2); }
+.upload__input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload:is(:hover, .is-hover) { border-color: var(--text-2); }
+.upload:is(:active, .is-pressed, .is-dragging) { border-style: solid; border-color: var(--accent); background: var(--surface-2); }
+.upload:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.has-error .upload { border-color: var(--error); }
+.upload:is(.is-disabled, .is-loading) { border-color: var(--border); background: var(--surface-2); }
+.upload.is-disabled { color: var(--text-muted); }
+.upload.is-disabled .small { color: inherit; }
+.upload:is(.is-disabled, .is-loading) .upload__input { cursor: not-allowed; }

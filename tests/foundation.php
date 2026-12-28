@@ -203,7 +203,7 @@ if ($status === 0) {
     check('unknown page gives our 404 page', $status === 404 && str_contains($body, 'Page not found'), "status $status");
     check('wrong method gives 405', fetch(config('BASE_URL') . '/index.php?r=home', 'POST')[0] === 405);
 
-    preg_match('~href="([^"]+foundation\.css[^"]*)"~', fetch(url('home'))[2], $css);
+    preg_match('~href="([^"]+tokens\.css[^"]*)"~', fetch(url('home'))[2], $css);
     check('style sheet loads', fetch($css[1] ?? config('BASE_URL'))[0] === 200 && isset($css[1]));
 
     // With /public in BASE_URL, the project folder is one level up and must be closed too.

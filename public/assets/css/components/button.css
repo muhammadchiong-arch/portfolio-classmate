@@ -1,0 +1,40 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text);
+    font-weight: 550;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 100ms var(--ease), background-color 150ms, border-color 150ms;
+    touch-action: manipulation;
+}
+.button:active, .button.is-pressed { transform: scale(var(--press)); }
+.button--icon { padding: var(--space-8); }
+
+.button--primary { background: var(--accent); color: var(--on-accent); }
+.button--danger { background: var(--error); color: var(--on-error); }
+.button--secondary { border-color: var(--border-input); }
+
+.button--primary:is(:hover, .is-hover, :active, .is-pressed) { background: color-mix(in oklab, var(--accent) 86%, var(--text)); }
+.button--danger:is(:hover, .is-hover, :active, .is-pressed) { background: color-mix(in oklab, var(--error) 86%, var(--text)); }
+.button:is(.button--secondary, .button--quiet):is(:hover, .is-hover, :active, .is-pressed) { background: var(--surface-2); }
+.button--secondary:is(:active, .is-pressed) { border-color: var(--text-2); }
+
+.button:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; transform: none; }
+.button:is(:disabled, [aria-disabled="true"]):not([aria-busy]) {
+    border-color: transparent;
+    background: var(--surface-2);
+    color: var(--text-muted);
+}
+.button--quiet:is(:disabled, [aria-disabled="true"]):not([aria-busy]) { background: transparent; }
+.button[aria-busy] { cursor: progress; }

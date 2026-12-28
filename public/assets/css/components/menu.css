@@ -1,0 +1,48 @@
+/* Without JavaScript the items are simply listed below the button. */
+.menu { position: relative; display: inline-block; }
+.menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    width: 100%;
+    min-height: var(--target);
+    padding: var(--space-8) var(--space-12);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.menu__item:is(:hover, .is-hover, :active, .is-pressed) { background: var(--surface-2); }
+.menu__item:is(:active, .is-pressed) { transform: scale(var(--press)); }
+.menu__item--danger { color: var(--error); }
+.menu__item[aria-disabled="true"] { cursor: not-allowed; transform: none; }
+.menu__item[aria-disabled="true"]:not([aria-busy]) { background: transparent; color: var(--text-muted); }
+
+.js .menu__list {
+    position: absolute;
+    display: none;
+    z-index: 20;
+    top: calc(100% + var(--space-4));
+    min-width: 12rem;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface-3);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: scale(var(--pop));
+    transition: opacity 120ms var(--ease), transform 120ms var(--ease), display 120ms allow-discrete;
+}
+.js .menu--start .menu__list { left: 0; transform-origin: top left; }
+.js .menu--end .menu__list { right: 0; transform-origin: top right; }
+.js .menu.is-above .menu__list { top: auto; bottom: calc(100% + var(--space-4)); }
+.js .menu--start.is-above .menu__list { transform-origin: bottom left; }
+.js .menu--end.is-above .menu__list { transform-origin: bottom right; }
+.js .menu.is-open .menu__list { display: block; opacity: 1; transform: none; transition-duration: 160ms; }
+@starting-style {
+    .js .menu.is-open .menu__list { opacity: 0; transform: scale(var(--pop)); }
+}

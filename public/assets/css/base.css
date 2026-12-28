@@ -1,0 +1,97 @@
+/* Page basics and text styles shared by every page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 var(--size-body)/1.6 var(--font-body);
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, pre { margin: 0; }
+ul[class], ol[class] { padding: 0; list-style: none; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+[hidden] { display: none !important; }
+
+.display, h1, h2, h3, h4, .h1, .h2, .h3 {
+    font-family: var(--font-heading);
+    font-weight: 650;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+}
+.display { font-size: var(--size-display); line-height: 1.05; letter-spacing: -0.025em; }
+h1, .h1 { font-size: var(--size-h1); line-height: 1.1; letter-spacing: -0.02em; }
+h2, .h2 { font-size: var(--size-h2); line-height: 1.15; letter-spacing: -0.015em; }
+h3, h4, .h3 { font-size: var(--size-h3); line-height: 1.3; letter-spacing: -0.01em; }
+.small, small { font-size: var(--size-small); line-height: 1.5; letter-spacing: 0.005em; }
+.muted { color: var(--text-2); }
+p { max-width: var(--text-width); text-wrap: pretty; }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* One focus ring everywhere: 2px of accent with a 2px gap. */
+:focus-visible, .is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+
+.icon { flex: none; width: 1.25rem; height: 1.25rem; fill: currentColor; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 100;
+    top: var(--space-8);
+    left: var(--space-8);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
+.page { width: min(100% - 2 * var(--space-16), var(--page-width)); margin-inline: auto; padding-block: var(--space-48); }
+.page--narrow { --page-width: var(--form-width); }
+.stack > * + * { margin-top: var(--gap, var(--space-16)); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--space-12)); }
+
+/* Turning loader. With reduced motion it fades instead of turning. */
+.spinner { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes breathe { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+    .spinner { animation: breathe 1.6s ease-in-out infinite; }
+}
+
+/* Hero entrance: put data-enter on up to six children and set --i from 0. */
+@keyframes enter { from { opacity: 0; transform: translateY(var(--rise)); } }
+[data-enter] { animation: enter 380ms var(--ease) calc(var(--i, 0) * 60ms) backwards; }
+
+/* Scroll reveal. reveal.js adds is-waiting, so nothing is hidden without JavaScript. */
+[data-reveal] { transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+[data-reveal].is-waiting { opacity: 0; transform: translateY(var(--rise)); }

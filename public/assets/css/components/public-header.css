@@ -1,0 +1,32 @@
+.public-header {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+@media (prefers-reduced-transparency: reduce) {
+    .public-header { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+    .public-header { background: var(--bg); }
+}
+.public-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-24); width: min(100% - 2 * var(--space-16), var(--page-width)); min-height: 4rem; margin-inline: auto; padding-block: var(--space-8); }
+.public-header__name { display: inline-flex; flex: 0 1 auto; align-items: center; min-width: 0; min-height: var(--target); color: var(--text); font-family: var(--font-heading); font-size: var(--size-h3); font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; overflow-wrap: anywhere; }
+.public-header__name img { width: auto; max-height: 2.25rem; }
+.public-header__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); }
+.public-header__links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.public-header__link { display: inline-flex; align-items: center; min-height: var(--target); padding: var(--space-8) var(--space-12); border-radius: var(--radius-control); color: var(--text-2); text-decoration: none; }
+.public-header__link:is(:hover, .is-hover, :active, .is-pressed) { background: var(--surface-2); color: var(--text); }
+.public-header__link:is(:active, .is-pressed) { transform: scale(var(--press)); }
+.public-header__link[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.public-header__link[aria-disabled="true"] { background: transparent; color: var(--text-muted); cursor: not-allowed; transform: none; }
+.public-header [data-drawer-open] { display: none; }
+
+@media (max-width: 47.99rem) {
+    .js .public-header__inner { flex-wrap: nowrap; }
+    .js .public-header__nav { display: none; }
+    .js .public-header [data-drawer-open] { display: inline-flex; flex: none; }
+}
