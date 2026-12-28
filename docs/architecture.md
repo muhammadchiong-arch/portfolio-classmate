@@ -90,12 +90,16 @@ The IP is the one that connected (`REMOTE_ADDR`). Headers that claim another IP 
 2. Check size, extension, and real type.
 3. Check pixel dimensions **before** opening the image. A small file can expand to fill the server's memory.
 4. Turn the photo upright using its EXIF data, then re-encode, which removes location data.
-5. Save `thumb` (480px) and `large` (1600px) under random names. The original is not kept.
+5. Save `thumb` (480px) and `large` (1600px) as WebP under random names. The original is not kept.
 6. Add the `files` row, link it, then remove the file it replaced.
 
-Gallery images upload one per request, so twelve large photos do not exceed the server's limit together.
+PHP needs its `gd` extension for this. `/system-check` says so when it is missing. One account can upload 200 files per hour.
+
+The gallery has its own form, separate from the project's, so its changes save at once and unsaved text stays on the page. With JavaScript, images upload one per request, so twelve large photos do not exceed the server's limit together.
 
 `media.php` sends `nosniff` and asks browsers to check back before reusing a file, so unpublishing takes effect at once. Resumes are sent as downloads.
+
+`php tests/isolation.php` uses two accounts to check this section, and that neither can reach the other.
 
 **Deletion order:** collect file names, delete rows, then delete files. If the last step fails, the file is unreachable because nothing serves a file without a row, and the failure is logged.
 

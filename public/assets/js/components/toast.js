@@ -32,6 +32,8 @@ if (area) {
         const button = toast.querySelector('[data-undo]');
         if (undo) button.addEventListener('click', () => { undo(); leave(toast); });
         else button.remove();
+        // Two at most, so messages never pile up over the page.
+        [...area.querySelectorAll('[data-toast]:not(.is-leaving)')].slice(0, -1).forEach(leave);
         area.append(toast);
         start(toast);
     });

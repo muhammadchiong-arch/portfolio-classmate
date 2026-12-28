@@ -9,6 +9,7 @@ const RATE_LIMITS = [
     'reset-email' => [3, 3600],
     'reset-ip' => [10, 3600],
     'register-ip' => [10, 3600],
+    'upload' => [200, 3600],
     'username-ip' => [60, 600],
 ];
 

@@ -27,8 +27,13 @@ require __DIR__ . '/lib/rate_limit.php';
 require __DIR__ . '/lib/validate.php';
 require __DIR__ . '/lib/mail.php';
 require __DIR__ . '/lib/forms.php';
+require __DIR__ . '/lib/upload.php';
 require __DIR__ . '/repositories/accounts.php';
 require __DIR__ . '/repositories/security.php';
+require __DIR__ . '/repositories/files.php';
+require __DIR__ . '/repositories/ordering.php';
+require __DIR__ . '/repositories/profiles.php';
+require __DIR__ . '/repositories/projects.php';
 
 register_error_handling();
 

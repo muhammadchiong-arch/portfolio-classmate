@@ -32,6 +32,8 @@ Tell me if any of these is wrong.
 | Current password | Needed for email, password, and account deletion. Not for name or username. |
 | Dashboard | Follows the platform's light or dark setting, not the owner's portfolio theme |
 | Overview page | Built in Phase 6 as listed. Phases 4 and 5 use a simple version showing only what works. |
+| Image format | Every upload becomes WebP in two sizes. All current browsers show it, and files are much smaller. |
+| Extra project links | Saved together with the project, not one by one. Up to 10. |
 | Discovery | Turning it on has no effect until the portfolio is published, and the page says so |
 
 ## Limits to know about

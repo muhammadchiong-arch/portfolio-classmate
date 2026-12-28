@@ -145,7 +145,9 @@ function save_delete(array $user): array
     if ($errors) {
         return $errors;
     }
+    $files = all_files((int) $user['id']);
     delete_account((int) $user['id']);
+    remove_stored($files);
     log_out();
     flash('Your account and everything in it is deleted');
     redirect(url('home'));

@@ -20,3 +20,4 @@ a.list-row__title:focus-visible { outline: none; }
 .list-row.is-disabled, .list-row.is-disabled .muted { color: var(--text-muted); }
 .list-row__tags, .list-row__actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .list-row__tags { pointer-events: none; }
+.list-row__image { width: 3.5rem; height: 2.5rem; border-radius: var(--radius-control); object-fit: cover; background: var(--surface-2); }

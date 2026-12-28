@@ -31,3 +31,13 @@ function show_page(string $name, array $data = [], int $status = 200, string $la
     http_response_code($status);
     echo $html;
 }
+
+/** Plain text as paragraphs. Everything is escaped first, so only our own tags remain. */
+function text_html(?string $text): string
+{
+    $html = '';
+    foreach (preg_split('/\n\s*\n/', trim((string) $text)) as $part) {
+        $html .= $part === '' ? '' : '<p>' . nl2br(e($part), false) . '</p>';
+    }
+    return $html;
+}

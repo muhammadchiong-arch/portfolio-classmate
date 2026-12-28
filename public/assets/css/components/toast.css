@@ -31,3 +31,8 @@
 @starting-style {
     .toast { opacity: 0; transform: translateY(var(--rise)); }
 }
+/* Without JavaScript a message cannot leave by itself, so it must not cover anything. */
+@media (scripting: none) {
+    .toasts { position: static; justify-items: start; }
+    .toasts .toast { margin-bottom: var(--space-16); }
+}

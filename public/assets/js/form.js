@@ -2,6 +2,9 @@
 const spinner = document.querySelector('template[data-spinner]');
 const dirty = new Set();
 
+// A form can hold other buttons too, such as those of the gallery.
+const mainButton = (form) => form.querySelector('[data-main-submit]') ?? form.querySelector('button[type="submit"]');
+
 // After a mistake, start at the summary so that screen readers announce it.
 document.querySelector('[data-error-summary]')?.focus();
 
@@ -9,10 +12,11 @@ for (const form of document.querySelectorAll('[data-form]')) {
     const warn = form.hasAttribute('data-warn-unsaved');
     if (form.hasAttribute('data-dirty')) dirty.add(form);
 
-    form.addEventListener('input', () => { if (warn) dirty.add(form); });
+    // Fields of another form can sit inside this one, such as the gallery. They do not count.
+    form.addEventListener('input', (event) => { if (warn && event.target.form === form) dirty.add(form); });
 
     form.addEventListener('submit', (event) => {
-        const button = form.querySelector('button[type="submit"]');
+        const button = mainButton(form);
         if (button.getAttribute('aria-busy') === 'true') {
             event.preventDefault(); // A double click must not send twice.
             return;
@@ -28,7 +32,7 @@ for (const form of document.querySelectorAll('[data-form]')) {
 }
 
 function rest(form) {
-    const button = form.querySelector('button[type="submit"]');
+    const button = mainButton(form);
     button.removeAttribute('aria-busy');
     button.removeAttribute('aria-disabled');
     button.querySelector('[data-added]')?.remove();

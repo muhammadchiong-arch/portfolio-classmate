@@ -73,3 +73,143 @@ function check_new_password(string $password, array $personal = []): ?string
         default => null,
     };
 }
+
+/** Long text: keeps line breaks, removes invisible characters and spaces at both ends. */
+function input_text(string $name): string
+{
+    return trim((string) preg_replace('/[^\P{C}\n\t\x{200C}\x{200D}]+/u', '', input($name)));
+}
+
+/** All values sent as name[], in order. */
+function input_list(string $name): array
+{
+    $values = $_POST[$name] ?? [];
+    return is_array($values) ? array_values(array_map(
+        static fn ($value): string => is_string($value) && mb_check_encoding($value, 'UTF-8') ? trim((string) preg_replace('/[\s\p{Cc}]+/u', ' ', $value)) : '',
+        $values
+    )) : [];
+}
+
+/** A record ID from an address or form. It is only a request: the query still checks the owner. */
+function record_id(mixed $value): int
+{
+    if (!is_string($value) || !preg_match('/\A[1-9][0-9]{0,8}\z/', $value)) {
+        not_found();
+    }
+    return (int) $value;
+}
+
+function check_length(string $value, int $max): ?string
+{
+    $over = mb_strlen($value) - $max;
+    return $over > 0 ? "Shorten this by $over " . ($over === 1 ? 'character' : 'characters') . ". The limit is $max." : null;
+}
+
+function check_required(string $value, int $max, string $message): ?string
+{
+    return $value === '' ? $message : check_length($value, $max);
+}
+
+/** Adds https:// when someone types only "github.com/ana". */
+function tidy_url(string $url): string
+{
+    return preg_match('~\A(?!https?:)[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(:\d+)?([/?#]|\z)~i', $url) ? "https://$url" : $url;
+}
+
+/** Only normal web addresses. This is what stops "javascript:" links. */
+function check_url(string $url): ?string
+{
+    if ($url === '') {
+        return null;
+    }
+    $parts = parse_url($url);
+    $ok = is_array($parts)
+        && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+        && preg_match('/\A[\p{L}\p{N}.-]+\z/u', $parts['host'] ?? '')
+        && !isset($parts['user'])
+        && !preg_match('/[\s<>"\'\\\\\p{C}]/u', $url);
+    return $ok ? check_length($url, 500) : 'Enter a web address, like https://example.com.';
+}
+
+/** Turns a YouTube or Vimeo address into the address of its player. Null when it is neither. */
+function video_player(string $url): ?string
+{
+    $parts = parse_url($url);
+    if (!is_array($parts) || !in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)) {
+        return null;
+    }
+    $host = preg_replace('/\A(www|m)\./', '', strtolower($parts['host'] ?? ''));
+    $path = $parts['path'] ?? '';
+    parse_str($parts['query'] ?? '', $query);
+
+    if (in_array($host, ['youtube.com', 'youtube-nocookie.com', 'youtu.be'], true)) {
+        $id = match (true) {
+            $host === 'youtu.be' => ltrim($path, '/'),
+            $path === '/watch' => $query['v'] ?? '',
+            default => preg_replace('~\A/(embed|shorts|live)/~', '', $path),
+        };
+        return is_string($id) && preg_match('/\A[\w-]{11}\z/', $id) ? "https://www.youtube-nocookie.com/embed/$id" : null;
+    }
+    if (in_array($host, ['vimeo.com', 'player.vimeo.com'], true) && preg_match('~\A/(?:video/)?(\d{5,12})(?:/([0-9a-f]{6,20}))?/?\z~', $path, $match)) {
+        // Unlisted Vimeo videos need their extra code.
+        $code = $match[2] ?? ($query['h'] ?? '');
+        return "https://player.vimeo.com/video/{$match[1]}" . (is_string($code) && preg_match('/\A[0-9a-f]{6,20}\z/', $code) ? "?h=$code" : '');
+    }
+    return null;
+}
+
+/** Makes "Lola's Recipe Archive" into "lolas-recipe-archive". */
+function make_slug(string $title): string
+{
+    $plain = str_replace(['ñ', 'Ñ', 'ß', "'", '’'], ['n', 'n', 'ss', '', ''], $title);
+    $ascii = function_exists('iconv') ? (string) @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $plain) : $plain;
+    $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower(str_replace(['"', "'", '^', '`', '~'], '', $ascii))), '-');
+    return trim(substr($slug, 0, 70), '-') ?: 'project';
+}
+
+function check_slug(string $slug): ?string
+{
+    return match (true) {
+        strlen($slug) > 80 => 'Use 80 characters or fewer.',
+        !preg_match('/\A[a-z0-9]+(-[a-z0-9]+)*\z/', $slug) => 'Use only lowercase letters, numbers, and single hyphens between them.',
+        default => null,
+    };
+}
+
+/** "PHP, MySQL, , php" becomes ["PHP", "MySQL"]. */
+function split_list(?string $text): array
+{
+    $items = [];
+    foreach (preg_split('/[,\n]+/', (string) $text) as $item) {
+        $item = trim($item);
+        if ($item !== '') {
+            $items[mb_strtolower($item)] ??= $item;
+        }
+    }
+    return array_values($items);
+}
+
+/**
+ * Reads a new order, such as "3,1,2". It must hold exactly the owner's records:
+ * someone else's ID gives 404. Null means the list changed in the meantime.
+ */
+function read_order(string $sent, string $table, int $userId, ?int $parentId = null): ?array
+{
+    $current = ordered_ids($table, $userId, $parentId);
+    $ids = array_map(record_id(...), explode(',', $sent));
+    if (array_diff($ids, $current)) {
+        not_found();
+    }
+    return count($ids) === count($current) && count(array_unique($ids)) === count($ids) ? $ids : null;
+}
+
+/** Moves one ID a place up or down. Returns the list unchanged at either end. */
+function move_id(array $ids, int $id, string $direction): array
+{
+    $from = array_search($id, $ids, true);
+    $to = $from === false ? false : $from + ($direction === 'up' ? -1 : 1);
+    if ($from !== false && isset($ids[$to])) {
+        [$ids[$from], $ids[$to]] = [$ids[$to], $ids[$from]];
+    }
+    return $ids;
+}

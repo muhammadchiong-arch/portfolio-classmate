@@ -32,8 +32,8 @@ function run_system_checks(): array
     }
 
     // The form adds a little on top of the 5 MB file.
-    $upload = ini_bytes((string) ini_get('upload_max_filesize'));
-    $post = ini_bytes((string) ini_get('post_max_size'));
+    $upload = ini_size('upload_max_filesize');
+    $post = ini_size('post_max_size');
     $add('Upload size', $upload >= 5 * 1048576 && ($post === 0 || $post >= 6 * 1048576),
         ini_get('upload_max_filesize') . ' per file, ' . ini_get('post_max_size') . ' per form',
         'In php.ini, set upload_max_filesize to at least 5M and post_max_size to at least 6M, then restart Apache.');
@@ -60,16 +60,4 @@ function run_system_checks(): array
     }
 
     return $checks;
-}
-
-/** Turns a php.ini size such as 40M into bytes. */
-function ini_bytes(string $value): int
-{
-    $number = (int) $value;
-    return match (strtoupper(substr(trim($value), -1))) {
-        'G' => $number * 1073741824,
-        'M' => $number * 1048576,
-        'K' => $number * 1024,
-        default => $number,
-    };
 }

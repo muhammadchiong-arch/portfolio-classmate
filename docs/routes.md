@@ -38,7 +38,7 @@ All need a login. A guest is sent to `/login` and returned afterwards, only to a
 | D1 | `index.php` | Overview | publish, unpublish |
 | D2 | `profile.php` | Profile, contact, files, social links | save, upload photo, upload logo, upload resume, remove file; social link add, edit, delete, reorder, show, hide |
 | D3 | `projects.php` | Project list | publish, unpublish, feature, unfeature, move up, move down, delete |
-| D4 | `project-edit.php` | New (no `id`) or edit (`?id=`) | save, cover upload and removal, gallery upload, alt text, reorder, delete; links add, edit, delete |
+| D4 | `project-edit.php` | New (no `id`) or edit (`?id=`) | save, cover upload and removal, and extra links are saved with the project; gallery upload, alt text, reorder, delete are saved at once |
 | D5 | `skills.php` | Categories and skills | create, edit, delete, reorder, show, hide |
 | D6 | `experience.php` | List and form | same as D5 |
 | D7 | `education.php` | List and form | same as D5 |

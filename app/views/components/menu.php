@@ -1,5 +1,5 @@
 <?php
-/** id, label, items [label, icon, href or attrs, danger, disabled, loading, state], icon, icon_only, align (start, end), disabled, loading */
+/** id, label, items [label, icon, href or attrs, type, danger, disabled, loading, state], icon, icon_only, align (start, end), disabled, loading */
 $id = $props['id'];
 ?>
 <div class="menu menu--<?= e($props['align'] ?? 'start') ?>" data-menu data-align="<?= e($props['align'] ?? 'start') ?>">
@@ -21,7 +21,7 @@ $id = $props['id'];
     $busy = !empty($item['loading']); ?>
         <<?= $tag . attrs([
             'class' => classes(['menu__item', 'menu__item--danger' => !empty($item['danger']), state_class($item)]),
-            'type' => $tag === 'button' ? 'button' : null,
+            'type' => $tag === 'button' ? ($item['type'] ?? 'button') : null,
             'href' => $item['href'] ?? null,
             'aria-disabled' => !empty($item['disabled']) || $busy ? 'true' : null,
             'aria-busy' => $busy ? 'true' : null,

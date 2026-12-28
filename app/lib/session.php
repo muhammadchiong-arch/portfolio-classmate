@@ -188,10 +188,11 @@ function resume_remembered(): ?array
 
 // ---------- Short messages after a redirect ----------
 
-function flash(string $text, string $tone = 'success'): void
+/** $undo: ['url' => ..., 'fields' => [...]] adds an Undo button that sends those fields. */
+function flash(string $text, string $tone = 'success', ?array $undo = null): void
 {
     start_session();
-    $_SESSION['flash'][] = ['text' => $text, 'tone' => $tone];
+    $_SESSION['flash'][] = ['text' => $text, 'tone' => $tone, 'undo' => $undo];
 }
 
 function take_flashes(): array

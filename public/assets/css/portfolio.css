@@ -1,0 +1,21 @@
+/* Public portfolio pages. Phase 7 adds a different layout for each theme. */
+.preview-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-24); padding: var(--space-4) var(--space-16); border-bottom: 1px solid var(--border); background: var(--surface-2); }
+.preview-bar p { display: flex; align-items: center; gap: var(--space-8); }
+.preview-bar a { display: inline-flex; align-items: center; min-height: var(--target); }
+.site-foot { width: min(100% - 2 * var(--space-16), var(--page-width)); margin-inline: auto; padding-block: var(--space-24); border-top: 1px solid var(--border); }
+
+.case { display: grid; gap: var(--space-64); }
+.case__head { max-width: 50rem; }
+.case__lead { color: var(--text-2); font-size: var(--size-h3); line-height: 1.5; }
+.case__cover { width: 100%; max-height: 80dvh; border-radius: var(--radius-card); object-fit: contain; background: var(--surface); }
+.case__part { width: 100%; max-width: 45rem; overflow-wrap: anywhere; }
+.case__part--wide { max-width: none; }
+.case__part li + li { margin-top: var(--space-8); }
+.case__facts { display: flex; flex-wrap: wrap; gap: var(--space-16) var(--space-48); }
+.case__video { max-width: 60rem; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 16 / 9; background: var(--surface-2); }
+.case__video iframe { width: 100%; height: 100%; border: 0; }
+.case__gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: var(--space-16); }
+.case__gallery img { border-radius: var(--radius-card); background: var(--surface); }
+.case__links { display: grid; }
+.case__links li + li { margin-top: 0; }
+.case__links a { display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--target); }

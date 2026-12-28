@@ -20,6 +20,7 @@ return [
     'logout' => ['path' => '/logout', 'methods' => ['POST'], 'handler' => $page('auth', 'page_logout')],
     'forgot-password' => ['path' => '/forgot-password', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_forgot_password')],
     'reset-password' => ['path' => '/reset-password', 'methods' => ['GET', 'POST'], 'handler' => $page('auth', 'page_reset_password')],
+    'project' => ['path' => '/portfolio/{username}/project/{slug}', 'methods' => ['GET'], 'handler' => $page('portfolio', 'page_project')],
     'terms' => ['path' => '/terms', 'methods' => ['GET'], 'handler' => static fn () => show_page('terms', ['title' => 'Terms'])],
     'privacy' => ['path' => '/privacy', 'methods' => ['GET'], 'handler' => static fn () => show_page('privacy', ['title' => 'Privacy'])],
     'system-check' => [

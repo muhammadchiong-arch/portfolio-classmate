@@ -1,10 +1,12 @@
 <?php
-/** Private pages: title, content, viewer. Optional: styles, scripts. */
+/** Private pages: title, content, viewer. Optional: section (the menu item to mark), styles, scripts. */
 $styles = [...($styles ?? []), 'platform'];
-$here = basename((string) $_SERVER['SCRIPT_NAME'], '.php');
+$here = $section ?? basename((string) $_SERVER['SCRIPT_NAME'], '.php');
 // A page joins this list when it exists.
 $links = [
     'index' => ['Overview', 'house'],
+    'profile' => ['Profile', 'user'],
+    'projects' => ['Projects', 'folder'],
     'settings' => ['Settings', 'gear'],
 ];
 $items = [];
@@ -19,7 +21,7 @@ $sidebar = component('sidebar', [
         . '<form method="post" action="' . e(url('logout')) . '">' . csrf_field()
         . component('button', ['label' => 'Log out', 'icon' => 'sign-out', 'type' => 'submit', 'variant' => 'quiet']) . '</form>',
 ]);
-$toasts = component('toast', ['messages' => $flashes]);
+$toasts = component('toast', ['messages' => toast_messages($flashes)]);
 $title .= ' - ' . config('APP_NAME');
 $noindex = true;
 require __DIR__ . '/head.php';
@@ -28,10 +30,11 @@ require __DIR__ . '/head.php';
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="dash__side"><?= $sidebar ?></header>
     <main class="dash__main" id="main" tabindex="-1">
+        <?= $toasts ?>
+
 <?= $content ?>
     </main>
-    <?= $toasts ?>
-
+    <template data-drag-icon><?= icon('dots-six-vertical') ?></template>
     <template data-spinner><?= icon('circle-notch', 'spinner') ?></template>
 </body>
 </html>

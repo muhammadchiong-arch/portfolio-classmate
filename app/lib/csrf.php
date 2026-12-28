@@ -19,6 +19,11 @@ function csrf_field(): string
 /** Call this before acting on any POST. */
 function verify_csrf(): void
 {
+    // When an upload is larger than PHP allows, PHP throws the whole form away, token included.
+    if (!$_POST && !$_FILES && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0
+        && str_starts_with((string) ($_SERVER['CONTENT_TYPE'] ?? ''), 'multipart/form-data')) {
+        throw new HttpException(413);
+    }
     $sent = $_POST['_csrf'] ?? '';
     if (!isset($_COOKIE[SESSION_COOKIE]) || !is_string($sent) || $sent === '') {
         throw new HttpException(403);
