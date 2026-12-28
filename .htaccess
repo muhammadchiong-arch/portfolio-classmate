@@ -1,0 +1,20 @@
+# Used only when the whole project sits inside the web root, as in XAMPP.
+# It sends every request into public/ so nothing else can be opened.
+
+Options -Indexes -MultiViews
+
+# Works even if URL rewriting is off: refuse private files in this folder.
+<FilesMatch "^(\..*|config\..*|.*\.(md|sql|log))$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git(/|$)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /dashboard needs its final slash, or Apache would add /public to the address.
+    RewriteRule ^dashboard$ %{REQUEST_URI}/ [R=302,L]
+
+    RewriteRule ^public(/|$) - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

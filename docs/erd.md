@@ -272,7 +272,8 @@ The code checks ownership on every query. The database is a second lock in case 
 
 - **Deleting a user deletes their rows.** Every table with `user_id` uses `ON DELETE CASCADE`. `rate_limits` holds no user ID, only a scrambled key.
 - **A child cannot join someone else's parent.** `project_images`, `project_links`, and `skills` link by two columns together, for example (`project_id`, `user_id`) to `projects` (`id`, `user_id`). A row that mixes two owners is refused.
-- **File links are checked in code.** `photo_file_id`, `logo_file_id`, `resume_file_id`, and `cover_file_id` use `ON DELETE SET NULL`. The two-column trick cannot be combined with that, because it would also try to empty `user_id`. The repository therefore only links a file it has just found with the owner's `user_id`, and `media.php` checks again.
+- **Gallery images check both sides.** The project and the file must each belong to the row's owner.
+- **Other file links are checked in code.** `photo_file_id`, `logo_file_id`, `resume_file_id`, and `cover_file_id` use `ON DELETE SET NULL`. The two-column trick cannot be combined with that, because it would also try to empty `user_id`. The repository therefore only links a file it has just found with the owner's `user_id`, and `media.php` checks again.
 
 ## Indexes
 
@@ -280,7 +281,7 @@ The code checks ownership on every query. The database is a second lock in case 
 |---|---|---|
 | Every ordered content table | (`user_id`, `sort_order`) | Lists in the owner's order |
 | `projects` | unique (`user_id`, `slug`); unique (`id`, `user_id`); (`user_id`, `is_published`, `sort_order`) | Project pages, child links, public lists |
-| `skill_categories` | unique (`id`, `user_id`) | Child links |
+| `skill_categories`, `files` | unique (`id`, `user_id`) | Child links |
 | `project_images`, `project_links` | (`project_id`, `user_id`, `sort_order`) | Gallery and link lists |
 | `skills` | (`category_id`, `user_id`, `sort_order`) | Skills in a category |
 | `portfolio_settings` | (`is_published`, `is_discoverable`, `published_at`) | Explore and the sitemap |
@@ -291,6 +292,7 @@ The code checks ownership on every query. The database is a second lock in case 
 
 ## Notes
 
+- **Usernames, emails, and slugs** use `utf8mb4_bin`, which matches exactly. The general collation treats `e` and `é` as equal, which could mix up two accounts.
 - **Dates** are stored in UTC in `DATETIME` columns.
 - **Fixed choices** (theme, status, type) are short text checked by the app, not `ENUM`. Adding a choice later then needs no database change.
 - **`sections`** is JSON in a `TEXT` column, always read and written whole. The app keeps known section names only and ignores the rest.

@@ -1,0 +1,16 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Real files (CSS, images, dashboard pages) are served directly.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    RewriteCond %{REQUEST_FILENAME}index.php -f
+    RewriteRule ^dashboard/$ dashboard/index.php [L]
+
+    # Everything else is a clean address, handled by the front controller.
+    RewriteRule ^ index.php [L]
+</IfModule>

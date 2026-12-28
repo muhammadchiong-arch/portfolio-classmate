@@ -60,6 +60,7 @@ Opening an unread message does not mark it read, because GET must not change any
 |---|---|---|---|
 | M1 | GET | `/media.php?f={public_id}&s={thumb or large}` | Serves one file after rule F. `public_id` is random, never the row number. |
 | S1 | GET | `/index.php?r=style-guide` | Component gallery. Returns 404 unless `APP_ENV` is `local`. |
+| S2 | GET | `/system-check`, `/index.php?r=system-check` | Checks PHP, folders, and the database, with a fix for each problem. Returns 404 unless `APP_ENV` is `local`. |
 
 ## Errors
 

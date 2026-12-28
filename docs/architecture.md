@@ -27,6 +27,7 @@ Public pages use separate functions, such as `findPublicProject()`, that contain
 |---|---|
 | `app/bootstrap.php` | One shared start for every page |
 | `app/vendor/phpmailer/` | PHPMailer, copied in, so Composer is not needed |
+| `app/routes.php` | The list of public routes. A route is added only once its page works. |
 | `.htaccess` in the project root | Fallback layout, below |
 
 ### When the web root cannot be `public/`
@@ -47,6 +48,10 @@ If a host ignores `.htaccess` (Nginx does), these files give no protection. The 
 | `PRETTY_URLS` | Clean or fallback addresses |
 | `APP_KEY` | Random secret for scrambling rate limit keys |
 | `DB_*`, `SMTP_*` | Connections |
+
+The SMTP settings are added with email in Phase 4.
+
+**Strict database mode.** XAMPP's database quietly cuts text that is too long. The app switches on strict mode for its own connection, so this becomes an error instead.
 
 ## 4. Accounts and sessions
 

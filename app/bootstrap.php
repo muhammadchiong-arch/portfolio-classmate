@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+
+/** Every page starts here. */
+
+const APP_ROOT = __DIR__ . '/..';
+
+// Hide errors first, so that nothing leaks if the steps below fail.
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+// Keep function arguments, such as passwords, out of error logs.
+ini_set('zend.exception_ignore_args', '1');
+date_default_timezone_set('UTC');
+
+require __DIR__ . '/config.php';
+require __DIR__ . '/lib/http.php';
+require __DIR__ . '/lib/view.php';
+require __DIR__ . '/lib/errors.php';
+require __DIR__ . '/lib/router.php';
+require __DIR__ . '/lib/db.php';
+
+register_error_handling();
+
+if (PHP_SAPI !== 'cli') {
+    send_security_headers();
+}
