@@ -26,6 +26,7 @@ $empty = [
         'icon' => $row['status'] === 'unread' ? 'envelope-simple' : 'envelope-open',
         'meta' => time_ago($row['created_at']) . ': ' . mb_strimwidth($row['subject'] ?? str_replace("\n", ' ', $row['body']), 0, 90, '...'),
         'tags_html' => message_tag($row),
+        'attrs' => ['data-unread' => $row['status'] === 'unread'],
     ]) ?>
 
 <?php endforeach ?>

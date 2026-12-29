@@ -18,7 +18,7 @@
 /* A very long name takes two lines at most. The page shows it in full. */
 .public-header__name span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .public-header__name img { width: auto; max-height: 2.25rem; }
-.public-header__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); }
+.public-header__nav { display: flex; flex-wrap: wrap; align-items: center; margin-left: auto; gap: var(--space-8) var(--space-16); }
 .public-header__links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .public-header__link { display: inline-flex; align-items: center; min-height: var(--target); padding: var(--space-8) var(--space-12); border-radius: var(--radius-control); color: var(--text-2); text-decoration: none; }
 .public-header__link:is(:hover, .is-hover, :active, .is-pressed) { background: var(--surface-2); color: var(--text); }

@@ -17,8 +17,8 @@ foreach ($links as $extra) {
 <?php if (!$project['is_published']): ?>
         <p><?= component('tag', ['label' => 'Draft, hidden from visitors', 'icon' => 'pencil-simple']) ?></p>
 <?php endif ?>
-        <h1><?= e($project['title']) ?></h1>
-        <p class="case__lead"><?= e($project['short_description']) ?></p>
+        <h1 data-enter><?= e($project['title']) ?></h1>
+        <p class="case__lead" data-enter><?= e($project['short_description']) ?></p>
     </header>
 <?php if ($project['cover_public_id']): ?>
     <img class="case__cover" src="<?= e(media_url($project['cover_public_id'])) ?>" srcset="<?= e(media_srcset($project['cover_public_id'], (int) $project['cover_width'], (int) $project['cover_height'])) ?>" sizes="(min-width: 75rem) 75rem, 100vw" alt="<?= e($project['cover_alt']) ?>" width="<?= e($project['cover_width']) ?>" height="<?= e($project['cover_height']) ?>">

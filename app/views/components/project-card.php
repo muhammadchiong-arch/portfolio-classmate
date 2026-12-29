@@ -4,7 +4,10 @@ $title = $props['title'];
 $image = $props['image'] ?? null;
 $h = 'h' . (int) ($props['heading'] ?? 3);
 // The same title always gets the same cover, and neighbours usually differ.
-$cover = ['tight', 'inverse', 'initial'][crc32($title) % 3];
+$cover = ['low', 'deep', 'high'][crc32($title) % 3];
+// Initials, so the cover does not repeat the heading under it and a long title is never cut off.
+$words = preg_split('/[^\p{L}\p{N}]+/u', $title, -1, PREG_SPLIT_NO_EMPTY) ?: [$title];
+$initials = implode('', array_map(static fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)), array_slice($words, 0, 3)));
 ?>
 <article<?= attrs(['class' => classes(['project-card', state_class($props), 'is-disabled' => !empty($props['disabled'])])] + ($props['attrs'] ?? [])) ?>>
     <div class="project-card__media">
@@ -15,7 +18,7 @@ $cover = ['tight', 'inverse', 'initial'][crc32($title) % 3];
             'loading' => empty($props['eager']) ? 'lazy' : null,
         ]) ?>>
 <?php else: ?>
-        <div class="cover cover--<?= $cover ?>" aria-hidden="true"><span><?= e($cover === 'initial' ? mb_strtoupper(mb_substr($title, 0, 1)) : $title) ?></span></div>
+        <div class="cover cover--<?= $cover ?>" aria-hidden="true"><span><?= e($initials) ?></span></div>
 <?php endif ?>
     </div>
     <div class="project-card__body">

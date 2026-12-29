@@ -6,7 +6,11 @@
 
 /* Register, log in and reset */
 .auth { max-width: 26rem; margin-inline: auto; }
-.auth h1 { font-size: var(--size-h2); }
+.auth h1 { font-size: var(--size-h1); }
+.auth .form > .button { justify-self: stretch; }
+/* The name and footer line up with the form under them. */
+body:has(.auth) :is(.site-bar, .site-foot) { width: min(100% - 2 * var(--space-16), 26rem); }
+@media (min-width: 48rem) { body:has(.auth) .page { padding-block: var(--space-64); } }
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); }
 .form > .button, .form__actions { justify-self: start; }
 .form__actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
@@ -23,6 +27,7 @@
 .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); padding-block: var(--space-32); scroll-margin-top: var(--space-16); }
 .panel + .panel { border-top: 1px solid var(--border); }
 .panel__head { display: grid; gap: var(--space-4); }
+@media (min-width: 48rem) { .dash__main .panel { padding-block: var(--space-48); } .dash__main .page-head + .panel { padding-top: 0; } }
 
 @media (min-width: 64rem) {
     .dash { display: grid; grid-template-columns: 16rem minmax(0, 1fr); }
@@ -73,10 +78,15 @@ body:has(.save-bar) .toasts { bottom: calc(var(--space-96) + env(safe-area-inset
 .checklist__item.is-done { color: var(--text-2); }
 .checklist__item.is-done .icon { color: var(--success); }
 .checklist__item a { display: inline-flex; align-items: center; min-height: var(--target); }
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-16); }
-.numbers a { display: grid; min-height: var(--target); color: inherit; text-decoration: none; }
-.numbers a:hover .small { text-decoration: underline; }
-.numbers__value { font-family: var(--font-heading); font-size: var(--size-h2); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--space-12); }
+/* Each number opens its page, so it is a card with a press like any other. */
+.numbers a { display: grid; align-content: start; height: 100%; padding: var(--space-16); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: inherit; text-decoration: none; transition: transform 100ms var(--ease), border-color 150ms; }
+.numbers a:hover { border-color: var(--border-input); }
+.numbers a:active { border-color: var(--text-2); transform: scale(var(--press)); }
+.numbers__value { font-family: var(--font-heading); font-size: var(--size-h1); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* The publish status is the most important thing on the overview. */
+.dash__main #status { margin-block: var(--space-24) 0; padding: var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+#status + .panel { border-top: 0; }
 .activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-16); padding-block: var(--space-12); overflow-wrap: anywhere; }
 .activity li + li { border-top: 1px solid var(--border); }
 .address { display: grid; justify-items: start; gap: var(--space-8); }
@@ -86,4 +96,23 @@ body:has(.save-bar) .toasts { bottom: calc(var(--space-96) + env(safe-area-inset
 .filters { --gap: var(--space-4); margin-bottom: var(--space-24); }
 .list-rows + .pagination { margin-top: var(--space-24); }
 .message { --gap: var(--space-24); overflow-wrap: anywhere; }
-.message__body { --gap: var(--space-16); padding-block: var(--space-24); border-block: 1px solid var(--border); }
+.message__body { --gap: var(--space-16); padding: var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+
+/* Lists of things to open or move. */
+.dash__main .list-rows { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+.dash__main .list-row { padding-inline: var(--space-16); }
+.dash__main .list-row:first-child { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.dash__main .list-row:last-child { border-bottom: 0; border-radius: 0 0 var(--radius-card) var(--radius-card); }
+.dash__main .list-row:only-child { border-radius: var(--radius-card); }
+.dash__main .list-row[data-unread] .list-row__title { font-weight: 700; }
+.dash__main .list-row[data-unread] > .icon { color: var(--accent); }
+
+/* On a phone a message floats over the page. This adds room to scroll past it, and keeps a focused field above it. */
+@media (max-width: 39.99rem) {
+    html:has(.toasts [data-toast]) { scroll-padding-bottom: 7rem; }
+    body:has(.toasts [data-toast]) { padding-bottom: 6rem; }
+    .toasts .toast { width: 100%; }
+    .toasts .toast p { flex: 1; }
+}
+/* A tag that wraps under its row starts where the text does. */
+@media (max-width: 39.99rem) { .dash__main .list-row > .icon ~ .list-row__tags { margin-left: 2rem; } }

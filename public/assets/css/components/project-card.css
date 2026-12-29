@@ -34,17 +34,16 @@
     .project-card:not(.is-disabled):active, .project-card.is-pressed { transform: none; }
 }
 
-/* Covers made from the title, for projects without an image. */
+/* Covers for projects without an image: the title's initials, set large. */
 .cover {
     display: flex;
-    padding: 7cqi;
-    font: 700 11cqi/0.98 var(--font-heading);
-    letter-spacing: -0.035em;
     overflow: hidden;
-    overflow-wrap: anywhere;
+    padding: 7cqi;
+    font: 700 28cqi/0.8 var(--font-heading);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
 }
-.cover span { display: -webkit-box; overflow: hidden; max-height: 100%; -webkit-box-orient: vertical; -webkit-line-clamp: 5; padding-bottom: 0.08em; }
-.cover--tight { align-items: flex-end; background: var(--surface-2); color: var(--text); }
-.cover--inverse { align-items: flex-start; background: var(--text); color: var(--bg); }
-.cover--initial { justify-content: flex-end; padding: 0 4cqi 0 0; background: var(--surface-2); color: var(--border-input); font-size: 82cqi; line-height: 0.85; letter-spacing: -0.06em; }
-.cover--initial span { display: block; max-height: none; overflow: visible; }
+.cover span { padding-bottom: 0.04em; }
+.cover--low { align-items: flex-end; background: var(--surface-2); color: var(--text); }
+.cover--deep { align-items: flex-end; justify-content: flex-end; background: color-mix(in oklab, var(--text) 11%, var(--surface)); color: var(--text); }
+.cover--high { align-items: flex-start; background: var(--surface-2); color: var(--text-2); }
